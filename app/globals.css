@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page Transition Animations */
+.page-wrapper {
+  position: relative;
+}
+
+@keyframes slideUpOverlay {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page transition - new page slides up from bottom */
+.page-enter {
+  animation: pageReveal 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.page-fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.page-slide-up {
+  opacity: 0;
+  animation: slideUpFade 0.7s ease-out forwards;
+}
+
+/* Stagger animations for child elements */
+.page-fade-in:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.page-fade-in:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.page-fade-in:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.page-slide-up:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.page-slide-up:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.page-slide-up:nth-child(3) {
+  animation-delay: 0.35s;
+}
