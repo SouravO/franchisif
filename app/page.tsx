@@ -1,16 +1,10 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
+import { motion, useInView } from "framer-motion";
 import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  useMotionValueEvent,
-  useSpring,
-} from "framer-motion";
-import {
+  ArrowUpRight,
   Building2,
   MapPin,
   TrendingUp,
@@ -20,7 +14,6 @@ import {
   BarChart3,
   Globe,
   ArrowRight,
-  ChevronDown,
 } from "lucide-react";
 
 /* ─────────────────────── Animation Helpers ─────────────────────── */
@@ -28,49 +21,31 @@ import {
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 60 },
+  hidden: { opacity: 0, y: 50 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease, delay: i * 0.12 },
+    transition: { duration: 0.8, ease, delay: i * 0.12 },
   }),
 };
 
 const scaleIn = {
-  hidden: { opacity: 0, scale: 0.8 },
+  hidden: { opacity: 0, scale: 0.85 },
   visible: (i: number = 0) => ({
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.9, ease, delay: i * 0.15 },
-  }),
-};
-
-const slideInLeft = {
-  hidden: { opacity: 0, x: -80 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.9, ease, delay: i * 0.12 },
-  }),
-};
-
-const slideInRight = {
-  hidden: { opacity: 0, x: 80 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.9, ease, delay: i * 0.12 },
+    transition: { duration: 0.8, ease, delay: i * 0.15 },
   }),
 };
 
 /* helper hook: returns ref + isInView */
-function useSection(margin = "-20%") {
+function useSection(opts = { once: true, margin: "-15%" as `${number}px` | `${number}%` | `${number}px ${number}px` }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: margin as any });
+  const inView = useInView(ref, { once: opts.once, margin: opts.margin as any });
   return { ref, inView };
 }
 
-/* ─────────────── Floating Info Card (reused in Hero) ──── */
+/* ─────────────── Floating Info Card (reused across sections) ──── */
 
 interface InfoCardProps {
   icon: React.ReactNode;
@@ -98,9 +73,9 @@ const InfoCard = ({
           ? "bg-[#2d2d44] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.35)] text-white"
           : "bg-white border border-gray-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] text-gray-900"
       } ${className}`}
-    initial={{ opacity: 0, y: 50, scale: 0.9 }}
-    animate={{ opacity: 1, y: 0, scale: 1 }}
-    transition={{ duration: 0.8, ease, delay: delay + 0.5 }}
+    initial={{ opacity: 0, y: 40 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.7, ease, delay: delay + 0.4 }}
     whileHover={{
       scale: 1.06,
       y: -6,
@@ -114,7 +89,11 @@ const InfoCard = ({
       >
         {icon}
       </div>
-      <p className={`text-[10px] uppercase font-bold tracking-wider ${dark ? "text-gray-400" : "text-gray-400"}`}>
+      <p
+        className={`text-[10px] uppercase font-bold tracking-wider ${
+          dark ? "text-gray-400" : "text-gray-400"
+        }`}
+      >
         {label}
       </p>
     </div>
@@ -128,23 +107,10 @@ const InfoCard = ({
 );
 
 /* ═══════════════════════════════════════════════════════════════════
-   SECTION 1 — HERO (Light) with Parallax
+   SECTION 1 — HERO (Light)
    ═══════════════════════════════════════════════════════════════════ */
 
 const HeroSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Parallax transforms
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const cardsY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const circleScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
-  const circleOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -155,8 +121,7 @@ const HeroSection = () => {
 
   return (
     <section
-      ref={sectionRef}
-      className="snap-section bg-white flex flex-col relative"
+      className="snap-section bg-white flex flex-col"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* Nav */}
@@ -166,7 +131,10 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease, delay: 0.1 }}
       >
-        <motion.div className="flex items-center gap-2 cursor-pointer" whileHover={{ scale: 1.02 }}>
+        <motion.div
+          className="flex items-center gap-2 cursor-pointer"
+          whileHover={{ scale: 1.02 }}
+        >
           <img src="/logo.png" alt="Franchisify Logo" width={70} />
         </motion.div>
 
@@ -177,7 +145,11 @@ const HeroSection = () => {
           transition={{ delay: 0.3, duration: 0.5 }}
         >
           {["Home", "About", "Contact Us"].map((item, index) => (
-            <motion.div key={item} whileHover={{ y: -2, color: "#000" }} transition={{ duration: 0.2 }}>
+            <motion.div
+              key={item}
+              whileHover={{ y: -2, color: "#000" }}
+              transition={{ duration: 0.2 }}
+            >
               <Link
                 href={index === 0 ? "/" : index === 1 ? "/about" : "#"}
                 className="hover:text-black transition-colors uppercase tracking-widest"
@@ -191,10 +163,12 @@ const HeroSection = () => {
 
       {/* Hero Content */}
       <div className="relative flex-1 flex flex-col items-center justify-center -mt-8">
-        {/* Concentric Circles BG — parallax on scroll */}
+        {/* Concentric Circles BG */}
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0"
-          style={{ scale: circleScale, opacity: circleOpacity }}
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease, delay: 0.2 }}
         >
           <motion.div
             className="w-[350px] h-[350px] md:w-[440px] md:h-[440px] border-2 border-[#3B79BD]/15 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -204,7 +178,12 @@ const HeroSection = () => {
           <motion.div
             className="w-[550px] h-[550px] md:w-[680px] md:h-[680px] border-2 border-[#7355A4]/10 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             animate={{ scale: [1, 1.04, 1], opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1.5,
+            }}
           />
           <motion.div
             className="w-[650px] h-[650px] md:w-[900px] md:h-[900px] border-[2px] border-dashed border-gray-200/50 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -213,48 +192,45 @@ const HeroSection = () => {
           />
         </motion.div>
 
-        {/* Floating Info Cards — parallax */}
-        <motion.div style={{ y: cardsY, opacity: heroOpacity }} className="contents">
-          <InfoCard
-            icon={<Building2 className="w-4 h-4" />}
-            label="Franchises Built"
-            value="1,250+"
-            sub="Across 40+ countries"
-            className="top-[6%] left-[10%] rotate-[-4deg]"
-            delay={0.1}
-          />
-          <InfoCard
-            icon={<TrendingUp className="w-4 h-4" />}
-            label="Revenue Growth"
-            value="340%"
-            sub="Avg. partner growth"
-            dark
-            className="top-[8%] right-[10%] rotate-[3deg]"
-            delay={0.2}
-          />
-          <InfoCard
-            icon={<MapPin className="w-4 h-4" />}
-            label="Locations"
-            value="8,500+"
-            sub="Global franchise locations"
-            dark
-            className="bottom-[16%] left-[8%] rotate-[2deg]"
-            delay={0.3}
-          />
-          <InfoCard
-            icon={<Users className="w-4 h-4" />}
-            label="Partners"
-            value="3,200+"
-            sub="Active franchise partners"
-            className="bottom-[14%] right-[12%] rotate-[-3deg]"
-            delay={0.4}
-          />
-        </motion.div>
+        {/* Floating Info Cards */}
+        <InfoCard
+          icon={<Building2 className="w-4 h-4" />}
+          label="Franchises Built"
+          value="1,250+"
+          sub="Across 40+ countries"
+          className="top-[6%] left-[10%] rotate-[-4deg]"
+          delay={0.1}
+        />
+        <InfoCard
+          icon={<TrendingUp className="w-4 h-4" />}
+          label="Revenue Growth"
+          value="340%"
+          sub="Avg. partner growth"
+          dark
+          className="top-[8%] right-[10%] rotate-[3deg]"
+          delay={0.2}
+        />
+        <InfoCard
+          icon={<MapPin className="w-4 h-4" />}
+          label="Locations"
+          value="8,500+"
+          sub="Global franchise locations"
+          dark
+          className="bottom-[16%] left-[8%] rotate-[2deg]"
+          delay={0.3}
+        />
+        <InfoCard
+          icon={<Users className="w-4 h-4" />}
+          label="Partners"
+          value="3,200+"
+          sub="Active franchise partners"
+          className="bottom-[14%] right-[12%] rotate-[-3deg]"
+          delay={0.4}
+        />
 
-        {/* Main Text — parallax moves up on scroll */}
+        {/* Main Text */}
         <motion.div
           className="text-center z-10 flex flex-col items-center px-4"
-          style={{ y: textY, opacity: heroOpacity }}
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -280,8 +256,8 @@ const HeroSection = () => {
             variants={fadeUp}
             custom={2}
           >
-            We transform ambitious businesses into thriving franchise networks — globally,
-            efficiently, and with complete support at every step.
+            We transform ambitious businesses into thriving franchise networks
+            — globally, efficiently, and with complete support at every step.
           </motion.p>
 
           <motion.div className="flex flex-col sm:flex-row gap-5" variants={fadeUp} custom={3}>
@@ -304,21 +280,21 @@ const HeroSection = () => {
           </motion.div>
         </motion.div>
 
-        {/* Scroll Indicator */}
+        {/* Bottom Scroll Indicator */}
         <motion.div
-          className="absolute bottom-8 flex flex-col items-center gap-3 text-gray-300 z-20"
+          className="absolute bottom-8 flex flex-col items-center gap-3 text-gray-300"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          style={{ opacity: heroOpacity }}
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em]">Scroll to explore</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em]">
+            Trusted by 5M+ Businesses
+          </p>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ChevronDown className="w-5 h-5" />
-          </motion.div>
+            className="w-[1px] h-10 bg-gradient-to-b from-gray-200 to-transparent"
+            animate={{ scaleY: [1, 1.3, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          />
         </motion.div>
       </div>
     </section>
@@ -326,50 +302,26 @@ const HeroSection = () => {
 };
 
 /* ═══════════════════════════════════════════════════════════════════
-   SECTION 2 — Dark Transition ("Think Franchise Growth") + Parallax
+   SECTION 2 — Dark Transition ("Think Franchise Growth")
    ═══════════════════════════════════════════════════════════════════ */
 
 const DarkTransitionSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { ref: viewRef, inView } = useSection("-30%");
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const textY = useTransform(scrollYProgress, [0, 0.5, 1], [100, 0, -60]);
-  const textScale = useTransform(scrollYProgress, [0, 0.4, 0.6, 1], [0.85, 1, 1, 0.95]);
-  const circle1Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 1.2]);
-  const circle2Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1, 1.3]);
-  const circle3Scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.4, 1, 1.4]);
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.8]);
+  const { ref, inView } = useSection();
 
   return (
     <section
-      ref={sectionRef}
+      ref={ref}
       className="snap-section bg-[#1a1a2e] flex items-center justify-center relative"
     >
-      <div ref={viewRef} className="absolute inset-0" />
-
-      {/* Concentric Circles — expand on scroll */}
+      {/* Concentric Circles */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-        <motion.div
-          className="w-[300px] h-[300px] md:w-[400px] md:h-[400px] border border-white/5 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ scale: circle1Scale }}
-        />
-        <motion.div
-          className="w-[500px] h-[500px] md:w-[650px] md:h-[650px] border border-white/[0.03] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ scale: circle2Scale }}
-        />
-        <motion.div
-          className="w-[700px] h-[700px] md:w-[900px] md:h-[900px] border border-white/[0.02] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ scale: circle3Scale }}
-        />
+        <div className="w-[300px] h-[300px] md:w-[400px] md:h-[400px] border border-white/5 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        <div className="w-[500px] h-[500px] md:w-[650px] md:h-[650px] border border-white/[0.03] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        <div className="w-[700px] h-[700px] md:w-[900px] md:h-[900px] border border-white/[0.02] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       </div>
 
-      {/* Text — parallax scroll + scale */}
-      <motion.div className="text-center z-10 px-4" style={{ y: textY, scale: textScale, opacity: bgOpacity }}>
+      {/* Text */}
+      <div className="text-center z-10 px-4">
         <motion.h2
           className="text-[56px] sm:text-[72px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]"
           initial="hidden"
@@ -388,22 +340,19 @@ const DarkTransitionSection = () => {
           variants={fadeUp}
           custom={1}
         >
-          From local shop to national chain — we handle the strategy, compliance, and expansion so
-          you can focus on what matters.
+          From local shop to national chain — we handle the strategy,
+          compliance, and expansion so you can focus on what matters.
         </motion.p>
-      </motion.div>
+      </div>
 
-      {/* Ambient glow */}
-      <motion.div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#3B79BD]/8 blur-[120px] rounded-full pointer-events-none"
-        style={{ opacity: bgOpacity }}
-      />
+      {/* Subtle ambient glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#3B79BD]/5 blur-[100px] rounded-full pointer-events-none" />
     </section>
   );
 };
 
 /* ═══════════════════════════════════════════════════════════════════
-   SECTION 3 — Feature Showcase ("Think Franchisify") + Card Parallax
+   SECTION 3 — Dark Feature Showcase ("Think Franchisify")
    ═══════════════════════════════════════════════════════════════════ */
 
 interface FeatureFloatCardProps {
@@ -415,7 +364,6 @@ interface FeatureFloatCardProps {
   className?: string;
   delay?: number;
   inView: boolean;
-  floatY?: any;
 }
 
 const FeatureFloatCard = ({
@@ -427,7 +375,6 @@ const FeatureFloatCard = ({
   className = "",
   delay = 0,
   inView,
-  floatY,
 }: FeatureFloatCardProps) => (
   <motion.div
     className={`absolute w-[190px] p-5 rounded-[22px] z-20 cursor-default select-none
@@ -440,7 +387,6 @@ const FeatureFloatCard = ({
     animate={inView ? "visible" : "hidden"}
     variants={scaleIn}
     custom={delay}
-    style={floatY ? { y: floatY } : undefined}
   >
     <div
       className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3
@@ -459,49 +405,35 @@ const FeatureFloatCard = ({
 );
 
 const FeatureShowcaseSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { ref: viewRef, inView } = useSection("-25%");
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Each card group floats at different speeds — parallax depth effect
-  const topCardsY = useTransform(scrollYProgress, [0, 1], [60, -40]);
-  const bottomCardsY = useTransform(scrollYProgress, [0, 1], [80, -60]);
-  const textY = useTransform(scrollYProgress, [0, 0.5, 1], [80, 0, -50]);
-  const textScale = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [0.9, 1, 0.95]);
+  const { ref, inView } = useSection();
 
   return (
     <section
-      ref={sectionRef}
+      ref={ref}
       className="snap-section bg-[#1a1a2e] flex items-center justify-center relative"
     >
-      <div ref={viewRef} className="absolute inset-0" />
-
       {/* Concentric circles */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
         <div className="w-[300px] h-[300px] md:w-[380px] md:h-[380px] border border-white/5 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
         <div className="w-[480px] h-[480px] md:w-[600px] md:h-[600px] border border-white/[0.03] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       </div>
 
-      {/* Center text — scroll-driven */}
-      <motion.div className="text-center z-10" style={{ y: textY, scale: textScale }}>
-        <motion.h2
-          className="text-[56px] sm:text-[72px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]"
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          variants={fadeUp}
-          custom={0}
-        >
+      {/* Center text */}
+      <motion.div
+        className="text-center z-10"
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        variants={fadeUp}
+        custom={0}
+      >
+        <h2 className="text-[56px] sm:text-[72px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]">
           Think
           <br />
           <span className="text-[#3B79BD]">Franchisify</span>
-        </motion.h2>
+        </h2>
       </motion.div>
 
-      {/* Floating Feature Cards — parallax depth */}
+      {/* Floating Feature Cards */}
       <FeatureFloatCard
         icon={<Building2 className="w-4 h-4" />}
         title="Time to Expand"
@@ -511,7 +443,6 @@ const FeatureShowcaseSection = () => {
         className="top-[14%] left-[8%] md:left-[14%]"
         delay={1}
         inView={inView}
-        floatY={topCardsY}
       />
       <FeatureFloatCard
         icon={<BarChart3 className="w-4 h-4" />}
@@ -522,7 +453,6 @@ const FeatureShowcaseSection = () => {
         className="top-[12%] right-[8%] md:right-[14%]"
         delay={2}
         inView={inView}
-        floatY={topCardsY}
       />
       <FeatureFloatCard
         icon={<Globe className="w-4 h-4" />}
@@ -533,7 +463,6 @@ const FeatureShowcaseSection = () => {
         className="bottom-[14%] left-[6%] md:left-[12%]"
         delay={3}
         inView={inView}
-        floatY={bottomCardsY}
       />
       <FeatureFloatCard
         icon={<Users className="w-4 h-4" />}
@@ -544,68 +473,67 @@ const FeatureShowcaseSection = () => {
         className="bottom-[14%] right-[6%] md:right-[11%]"
         delay={4}
         inView={inView}
-        floatY={bottomCardsY}
       />
     </section>
   );
 };
 
 /* ═══════════════════════════════════════════════════════════════════
-   SECTION 4 — Mission (Gradient Circle) + Ring rotation on scroll
+   SECTION 4 — Mission (Gradient Circle)
    ═══════════════════════════════════════════════════════════════════ */
 
 const MissionSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { ref: viewRef, inView } = useSection("-25%");
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const ringScale = useTransform(scrollYProgress, [0, 0.4, 0.6, 1], [0.7, 1, 1, 0.9]);
-  const textY = useTransform(scrollYProgress, [0.1, 0.5, 0.9], [60, 0, -40]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 0.6, 0.6, 0]);
+  const { ref, inView } = useSection();
 
   return (
     <section
-      ref={sectionRef}
+      ref={ref}
       className="snap-section bg-[#1a1a2e] flex items-center justify-center relative overflow-hidden"
     >
-      <div ref={viewRef} className="absolute inset-0" />
-
-      {/* Gradient Ring — rotates with scroll */}
+      {/* Gradient Ring */}
       <motion.div
         className="relative flex items-center justify-center"
-        style={{ scale: ringScale }}
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        variants={scaleIn}
+        custom={0}
       >
         {/* Outer glow */}
-        <motion.div
-          className="absolute w-[750px] h-[750px] bg-[#3B79BD]/8 blur-[100px] rounded-full pointer-events-none"
-          style={{ opacity: glowOpacity }}
-        />
+        <div className="absolute w-[750px] h-[750px] bg-[#3B79BD]/5 blur-[80px] rounded-full pointer-events-none" />
 
-        {/* SVG Ring with gradient — rotation on scroll */}
+        {/* SVG Ring with gradient */}
         <div className="relative w-[min(620px,85vw)] h-[min(620px,85vw)] flex items-center justify-center">
-          <motion.svg
+          <svg
             className="absolute inset-0 w-full h-full"
             viewBox="0 0 620 620"
             fill="none"
-            style={{ rotate: ringRotate }}
           >
             <defs>
-              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="ringGradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#3B79BD" />
                 <stop offset="50%" stopColor="#7355A4" />
                 <stop offset="100%" stopColor="#3B79BD" />
               </linearGradient>
             </defs>
-            <circle cx="310" cy="310" r="280" stroke="url(#ringGradient)" strokeWidth="55" fill="none" opacity="0.9" />
-          </motion.svg>
+            <circle
+              cx="310"
+              cy="310"
+              r="280"
+              stroke="url(#ringGradient)"
+              strokeWidth="55"
+              fill="none"
+              opacity="0.9"
+            />
+          </svg>
 
-          {/* Inner content — text scrolls separately */}
-          <motion.div className="relative z-10 text-center px-8 md:px-16 max-w-[420px]" style={{ y: textY }}>
+          {/* Inner content */}
+          <div className="relative z-10 text-center px-8 md:px-16 max-w-[420px]">
             <motion.h3
               className="text-[22px] sm:text-[26px] md:text-[30px] font-bold text-white leading-[1.25] mb-5"
               initial="hidden"
@@ -613,7 +541,8 @@ const MissionSection = () => {
               variants={fadeUp}
               custom={1}
             >
-              We believe every great business deserves to become a franchise — easily and globally.
+              We believe every great business deserves to become a
+              franchise — easily and globally.
             </motion.h3>
             <motion.p
               className="text-white/40 text-[13px] md:text-[15px] leading-relaxed font-medium"
@@ -622,11 +551,11 @@ const MissionSection = () => {
               variants={fadeUp}
               custom={2}
             >
-              Franchisify&apos;s platform empowers you to replicate your proven model, expand into new
-              markets, and manage franchisees — all while simplifying operations for you and your
-              partners.
+              Franchisify&apos;s platform empowers you to replicate your proven
+              model, expand into new markets, and manage franchisees — all
+              while simplifying operations for you and your partners.
             </motion.p>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
     </section>
@@ -634,74 +563,68 @@ const MissionSection = () => {
 };
 
 /* ═══════════════════════════════════════════════════════════════════
-   SECTION 5 — Features Grid (Light) + Horizontal drag scroll
+   SECTION 5 — Features Grid (Light)
    ═══════════════════════════════════════════════════════════════════ */
 
 const FeaturesGridSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { ref: viewRef, inView } = useSection("-20%");
+  const { ref, inView } = useSection();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [scrollWidth, setScrollWidth] = useState(0);
+  const [scrollWidth, setScrollWidth] = React.useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const headlineX = useTransform(scrollYProgress, [0, 0.4], [-60, 0]);
-  const headlineOpacity = useTransform(scrollYProgress, [0.05, 0.3], [0, 1]);
-
-  useEffect(() => {
-    const updateWidth = () => {
-      if (scrollRef.current) {
-        setScrollWidth(scrollRef.current.scrollWidth - scrollRef.current.offsetWidth);
-      }
-    };
-    updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
+  React.useEffect(() => {
+    if (scrollRef.current) {
+      setScrollWidth(
+        scrollRef.current.scrollWidth - scrollRef.current.offsetWidth
+      );
+    }
   }, [inView]);
 
   const features = [
     {
       icon: <Shield className="w-5 h-5" />,
       title: "100% compliance,\neverywhere",
-      description: "Navigate local franchise laws, regulations, and contracts with complete confidence.",
+      description:
+        "Navigate local franchise laws, regulations, and contracts with complete confidence.",
       dark: true,
       accent: "#3B79BD",
     },
     {
       icon: <Zap className="w-5 h-5" />,
       title: "Effortless\nonboarding",
-      description: "Digitally onboard new franchisees quickly for a seamless start to their journey.",
+      description:
+        "Digitally onboard new franchisees quickly for a seamless start to their journey.",
       dark: false,
       accent: "#7355A4",
     },
     {
       icon: <BarChart3 className="w-5 h-5" />,
       title: "Real-time\nanalytics",
-      description: "Track franchisee performance, revenue, and KPIs across your entire network in real time.",
+      description:
+        "Track franchisee performance, revenue, and KPIs across your entire network in real time.",
       dark: true,
       accent: "#7355A4",
     },
     {
       icon: <MapPin className="w-5 h-5" />,
       title: "Territory\nmapping",
-      description: "AI-powered territory analysis to identify the best markets and prevent franchise overlap.",
+      description:
+        "AI-powered territory analysis to identify the best markets and prevent franchise overlap.",
       dark: false,
       accent: "#3B79BD",
     },
     {
       icon: <Globe className="w-5 h-5" />,
       title: "Brand\nprotection",
-      description: "Ensure brand consistency across all locations with centralized asset management and guidelines.",
+      description:
+        "Ensure brand consistency across all locations with centralized asset management and guidelines.",
       dark: true,
       accent: "#3B79BD",
     },
     {
       icon: <TrendingUp className="w-5 h-5" />,
       title: "Growth\ntools",
-      description: "Marketing automation, lead generation, and CRM tools built specifically for franchise expansion.",
+      description:
+        "Marketing automation, lead generation, and CRM tools built specifically for franchise expansion.",
       dark: false,
       accent: "#7355A4",
     },
@@ -709,25 +632,20 @@ const FeaturesGridSection = () => {
 
   return (
     <section
-      ref={sectionRef}
+      ref={ref}
       className="snap-section bg-white flex items-center relative overflow-hidden"
     >
-      <div ref={viewRef} className="absolute inset-0" />
-
       <div className="w-full">
         <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 lg:gap-0">
-          {/* Left — Headline (slide from left on scroll) */}
+          {/* Left — Headline + CTA (fixed side) */}
           <motion.div
             className="flex-shrink-0 w-full lg:w-[380px] px-6 md:px-12 lg:pl-16 lg:pr-8"
-            style={{ x: headlineX, opacity: headlineOpacity }}
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={fadeUp}
+            custom={0}
           >
-            <motion.h2
-              className="text-[38px] sm:text-[48px] md:text-[56px] font-bold leading-[0.95] tracking-[-0.03em] text-black mb-6"
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              variants={slideInLeft}
-              custom={0}
-            >
+            <h2 className="text-[38px] sm:text-[48px] md:text-[56px] font-bold leading-[0.95] tracking-[-0.03em] text-black mb-6">
               Build
               <br />
               and scale
@@ -735,14 +653,8 @@ const FeaturesGridSection = () => {
               franchises
               <br />
               <span className="text-[#3B79BD]">anywhere</span>
-            </motion.h2>
-            <motion.p
-              className="text-gray-400 text-[14px] md:text-[15px] font-medium leading-relaxed max-w-[340px] mb-4"
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              variants={slideInLeft}
-              custom={1}
-            >
+            </h2>
+            <p className="text-gray-400 text-[14px] md:text-[15px] font-medium leading-relaxed max-w-[340px] mb-4">
               Growing your brand across borders?
               <br />
               Franchisify makes it fast and easy to{" "}
@@ -750,16 +662,12 @@ const FeaturesGridSection = () => {
                 launch and manage
               </span>{" "}
               franchises across 160+ countries.
-            </motion.p>
+            </p>
 
             <motion.button
               className="mt-4 flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#3B79BD] to-[#7355A4] text-white rounded-full text-[14px] font-bold shadow-lg hover:shadow-xl transition-shadow"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              variants={slideInLeft}
-              custom={2}
             >
               <ArrowRight className="w-4 h-4" />
               Start Now
@@ -768,15 +676,15 @@ const FeaturesGridSection = () => {
             {/* Scroll hint */}
             <motion.div
               className="hidden lg:flex items-center gap-2 mt-8 text-gray-300"
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-              transition={{ delay: 1, duration: 0.6 }}
+              initial={{ opacity: 0 }}
+              animate={inView ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ delay: 0.8 }}
             >
               <div className="w-8 h-[1px] bg-gray-200" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em]">Drag to explore</p>
-              <motion.div animate={{ x: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
-                <ArrowRight className="w-3 h-3" />
-              </motion.div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.15em]">
+                Drag to explore
+              </p>
+              <ArrowRight className="w-3 h-3" />
             </motion.div>
           </motion.div>
 
@@ -786,8 +694,8 @@ const FeaturesGridSection = () => {
               className="flex gap-5 pl-6 lg:pl-0 pr-12 cursor-grab active:cursor-grabbing"
               drag="x"
               dragConstraints={{ right: 0, left: -scrollWidth }}
-              dragElastic={0.05}
-              dragTransition={{ bounceStiffness: 400, bounceDamping: 40 }}
+              dragElastic={0.08}
+              dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
             >
               {features.map((f, i) => (
                 <motion.div
@@ -800,13 +708,15 @@ const FeaturesGridSection = () => {
                     }`}
                   initial="hidden"
                   animate={inView ? "visible" : "hidden"}
-                  variants={slideInRight}
-                  custom={i * 0.6 + 0.3}
+                  variants={fadeUp}
+                  custom={i * 0.8 + 0.5}
                 >
                   <div
-                    className="w-11 h-11 rounded-2xl flex items-center justify-center mb-auto"
+                    className={`w-11 h-11 rounded-2xl flex items-center justify-center mb-auto`}
                     style={{
-                      backgroundColor: f.dark ? `${f.accent}20` : `${f.accent}10`,
+                      backgroundColor: f.dark
+                        ? `${f.accent}20`
+                        : `${f.accent}10`,
                       color: f.accent,
                     }}
                   >
@@ -826,6 +736,8 @@ const FeaturesGridSection = () => {
                   </div>
                 </motion.div>
               ))}
+
+              {/* End spacer */}
               <div className="flex-shrink-0 w-4" />
             </motion.div>
           </div>
@@ -836,7 +748,7 @@ const FeaturesGridSection = () => {
 };
 
 /* ═══════════════════════════════════════════════════════════════════
-   MAIN PAGE — Smooth Scroll Container (proximity snap)
+   MAIN PAGE — Scroll-Snap Container
    ═══════════════════════════════════════════════════════════════════ */
 
 export default function FranchisifyHome() {
