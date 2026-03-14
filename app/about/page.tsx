@@ -114,10 +114,7 @@ const AboutPage = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       >
-        <Link
-          href="/"
-          className="flex items-center gap-2 cursor-pointer group"
-        >
+        <Link href="/" className="flex items-center gap-2 cursor-pointer group">
           <motion.span
             className="text-3xl font-bold tracking-tighter"
             whileHover={{ scale: 1.02 }}
@@ -342,7 +339,10 @@ const AboutPage = () => {
                   background: `linear-gradient(135deg, ${feature.color}22, ${feature.color}11)`,
                 }}
               >
-                <feature.icon className="w-7 h-7" style={{ color: feature.color }} />
+                <feature.icon
+                  className="w-7 h-7"
+                  style={{ color: feature.color }}
+                />
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white mb-2">

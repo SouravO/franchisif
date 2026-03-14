@@ -39,9 +39,17 @@ const scaleIn = {
 };
 
 /* helper hook: returns ref + isInView */
-function useSection(opts = { once: true, margin: "-15%" as `${number}px` | `${number}%` | `${number}px ${number}px` }) {
+function useSection(
+  opts = {
+    once: true,
+    margin: "-15%" as `${number}px` | `${number}%` | `${number}px ${number}px`,
+  },
+) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: opts.once, margin: opts.margin as any });
+  const inView = useInView(ref, {
+    once: opts.once,
+    margin: opts.margin as any,
+  });
   return { ref, inView };
 }
 
@@ -99,7 +107,9 @@ const InfoCard = ({
     </div>
     <p className="text-[20px] font-black tracking-tight">{value}</p>
     {sub && (
-      <p className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-500" : "text-gray-300"}`}>
+      <p
+        className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-500" : "text-gray-300"}`}
+      >
         {sub}
       </p>
     )}
@@ -256,11 +266,15 @@ const HeroSection = () => {
             variants={fadeUp}
             custom={2}
           >
-            We transform ambitious businesses into thriving franchise networks
-            — globally, efficiently, and with complete support at every step.
+            We transform ambitious businesses into thriving franchise networks —
+            globally, efficiently, and with complete support at every step.
           </motion.p>
 
-          <motion.div className="flex flex-col sm:flex-row gap-5" variants={fadeUp} custom={3}>
+          <motion.div
+            className="flex flex-col sm:flex-row gap-5"
+            variants={fadeUp}
+            custom={3}
+          >
             <Link href="/about">
               <motion.button
                 className="px-10 py-4 bg-black text-white rounded-full text-[15px] font-bold shadow-xl hover:shadow-2xl"
@@ -397,7 +411,9 @@ const FeatureFloatCard = ({
     <p className="text-[13px] font-bold mb-1">{title}</p>
     {value && <p className="text-[22px] font-black tracking-tight">{value}</p>}
     {sub && (
-      <p className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-400" : "text-gray-500"}`}>
+      <p
+        className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-400" : "text-gray-500"}`}
+      >
         {sub}
       </p>
     )}
@@ -541,8 +557,8 @@ const MissionSection = () => {
               variants={fadeUp}
               custom={1}
             >
-              We believe every great business deserves to become a
-              franchise — easily and globally.
+              We believe every great business deserves to become a franchise —
+              easily and globally.
             </motion.h3>
             <motion.p
               className="text-white/40 text-[13px] md:text-[15px] leading-relaxed font-medium"
@@ -552,8 +568,8 @@ const MissionSection = () => {
               custom={2}
             >
               Franchisify&apos;s platform empowers you to replicate your proven
-              model, expand into new markets, and manage franchisees — all
-              while simplifying operations for you and your partners.
+              model, expand into new markets, and manage franchisees — all while
+              simplifying operations for you and your partners.
             </motion.p>
           </div>
         </div>
@@ -574,7 +590,7 @@ const FeaturesGridSection = () => {
   React.useEffect(() => {
     if (scrollRef.current) {
       setScrollWidth(
-        scrollRef.current.scrollWidth - scrollRef.current.offsetWidth
+        scrollRef.current.scrollWidth - scrollRef.current.offsetWidth,
       );
     }
   }, [inView]);
@@ -689,7 +705,10 @@ const FeaturesGridSection = () => {
           </motion.div>
 
           {/* Right — Horizontal scrolling cards */}
-          <div className="flex-1 overflow-hidden w-full lg:w-auto" ref={scrollRef}>
+          <div
+            className="flex-1 overflow-hidden w-full lg:w-auto"
+            ref={scrollRef}
+          >
             <motion.div
               className="flex gap-5 pl-6 lg:pl-0 pr-12 cursor-grab active:cursor-grabbing"
               drag="x"
