@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Globe,
@@ -12,6 +13,7 @@ import {
   Users,
   CreditCard,
 } from "lucide-react";
+import { Reveal, RevealScale } from "@/components/Reveal";
 
 const AboutPage = () => {
   // Animation variants
@@ -119,7 +121,7 @@ const AboutPage = () => {
             className="text-3xl font-bold tracking-tighter"
             whileHover={{ scale: 1.02 }}
           >
-            <img src="/logo.png" alt="Payoneer Logo" width={70} />
+            <Image src="/logo.png" alt="Franchisify Logo" width={70} height={70} />
           </motion.span>
         </Link>
 
@@ -182,113 +184,118 @@ const AboutPage = () => {
         </motion.div>
 
         {/* Feature Cards */}
-        <motion.div
-          className="grid md:grid-cols-3 gap-8 w-full mb-20"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {[
-            {
-              icon: Globe,
-              title: "Global Reach",
-              description:
-                "Operate in 190+ countries with localized payment methods and currency support tailored to your franchise needs.",
-              color: "#3B79BD",
-              bgColor: "rgba(59, 121, 189, 0.1)",
-              delay: 0,
-            },
-            {
-              icon: Shield,
-              title: "Secure & Compliant",
-              description:
-                "Bank-level security with PCI DSS certification and compliance with international financial regulations.",
-              color: "#7355A4",
-              bgColor: "rgba(115, 85, 164, 0.1)",
-              delay: 0.1,
-            },
-            {
-              icon: TrendingUp,
-              title: "Real-Time Analytics",
-              description:
-                "Track every transaction with powerful dashboards and insights to optimize your franchise performance.",
-              color: "#2D9B7A",
-              bgColor: "rgba(45, 155, 122, 0.1)",
-              delay: 0.2,
-            },
-          ].map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              className="bg-[#111] border border-white/5 p-10 rounded-[32px] hover:border-white/10 transition-all duration-500"
-              variants={cardVariants}
-              whileHover="hover"
-              style={{ transitionDelay: `${feature.delay * 100}ms` }}
-            >
-              <motion.div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
-                style={{ backgroundColor: feature.bgColor }}
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                transition={{ duration: 0.3 }}
-              >
-                <feature.icon
-                  className="w-8 h-8"
-                  style={{ color: feature.color }}
-                />
-              </motion.div>
-              <h3 className="text-2xl font-bold text-white mb-4">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Stats Section */}
-        <motion.div
-          className="bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-white/5 rounded-[40px] p-16 w-full mb-20 relative overflow-hidden"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Decorative glow */}
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] radial-glow opacity-50 pointer-events-none" />
-
-          <div className="grid md:grid-cols-4 gap-12 text-center relative z-10">
+        <Reveal width="100%" y={60}>
+          <motion.div
+            className="grid md:grid-cols-3 gap-8 w-full mb-20"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
             {[
-              { value: "5M+", label: "Active Users", color: "#3B79BD" },
-              { value: "190+", label: "Countries", color: "#7355A4" },
-              { value: "150+", label: "Currencies", color: "#2D9B7A" },
-              { value: "24/7", label: "Support", color: "#E8A84C" },
-            ].map((stat, index) => (
+              {
+                icon: Globe,
+                title: "Global Reach",
+                description:
+                  "Operate in 190+ countries with localized payment methods and currency support tailored to your franchise needs.",
+                color: "#3B79BD",
+                bgColor: "rgba(59, 121, 189, 0.1)",
+                delay: 0,
+              },
+              {
+                icon: Shield,
+                title: "Secure & Compliant",
+                description:
+                  "Bank-level security with PCI DSS certification and compliance with international financial regulations.",
+                color: "#7355A4",
+                bgColor: "rgba(115, 85, 164, 0.1)",
+                delay: 0.1,
+              },
+              {
+                icon: TrendingUp,
+                title: "Real-Time Analytics",
+                description:
+                  "Track every transaction with powerful dashboards and insights to optimize your franchise performance.",
+                color: "#2D9B7A",
+                bgColor: "rgba(45, 155, 122, 0.1)",
+                delay: 0.2,
+              },
+            ].map((feature) => (
               <motion.div
-                key={stat.label}
-                className="flex flex-col items-center"
-                variants={statVariants}
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
+                key={feature.title}
+                className="bg-[#111] border border-white/5 p-10 rounded-[32px] hover:border-white/10 transition-all duration-500"
+                variants={cardVariants}
+                whileHover="hover"
               >
-                <motion.p
-                  className="text-5xl font-black mb-2"
-                  style={{ color: stat.color }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3 + index * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                <motion.div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                  style={{ backgroundColor: feature.bgColor }}
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  {stat.value}
-                </motion.p>
-                <p className="text-gray-500 text-sm font-bold uppercase tracking-wider">
-                  {stat.label}
+                  <feature.icon
+                    className="w-8 h-8"
+                    style={{ color: feature.color }}
+                  />
+                </motion.div>
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-400 leading-relaxed">
+                  {feature.description}
                 </p>
               </motion.div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </Reveal>
+
+        {/* Stats Section */}
+        <RevealScale width="100%">
+          <motion.div
+            className="bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-white/5 rounded-[40px] p-16 w-full mb-20 relative overflow-hidden"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            {/* Decorative glow */}
+            <div className="absolute top-0 right-0 w-[300px] h-[300px] radial-glow opacity-50 pointer-events-none" />
+
+            <div className="grid md:grid-cols-4 gap-12 text-center relative z-10">
+              {[
+                { value: "5M+", label: "Active Users", color: "#3B79BD" },
+                { value: "190+", label: "Countries", color: "#7355A4" },
+                { value: "150+", label: "Currencies", color: "#2D9B7A" },
+                { value: "24/7", label: "Support", color: "#E8A84C" },
+              ].map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  className="flex flex-col items-center"
+                  variants={statVariants}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <motion.p
+                    className="text-5xl font-black mb-2"
+                    style={{ color: stat.color }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.3 + index * 0.1,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {stat.value}
+                  </motion.p>
+                  <p className="text-gray-500 text-sm font-bold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </RevealScale>
 
         {/* Additional Features Grid */}
         <motion.div
@@ -326,7 +333,7 @@ const AboutPage = () => {
                 "Connect with your existing tools and platforms in minutes, not months.",
               color: "#7355A4",
             },
-          ].map((feature, index) => (
+          ].map((feature) => (
             <motion.div
               key={feature.title}
               className="bg-[#111] border border-white/5 p-8 rounded-[24px] flex items-start gap-6 hover:border-white/10 transition-all"

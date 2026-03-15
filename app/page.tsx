@@ -2,9 +2,9 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import { motion, useInView, UseInViewOptions } from "framer-motion";
 import {
-  ArrowUpRight,
   Building2,
   MapPin,
   TrendingUp,
@@ -40,15 +40,15 @@ const scaleIn = {
 
 /* helper hook: returns ref + isInView */
 function useSection(
-  opts = {
+  opts: { once?: boolean; margin?: UseInViewOptions["margin"] } = {
     once: true,
-    margin: "-15%" as `${number}px` | `${number}%` | `${number}px ${number}px`,
+    margin: "-15%",
   },
 ) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, {
     once: opts.once,
-    margin: opts.margin as any,
+    margin: opts.margin,
   });
   return { ref, inView };
 }
@@ -145,7 +145,7 @@ const HeroSection = () => {
           className="flex items-center gap-2 cursor-pointer"
           whileHover={{ scale: 1.02 }}
         >
-          <img src="/logo.png" alt="Franchisify Logo" width={70} />
+          <Image src="/logo.png" alt="Franchisify Logo" width={70} height={70} />
         </motion.div>
 
         <motion.div
