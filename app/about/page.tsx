@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Globe,
   Shield,
@@ -14,11 +14,10 @@ import {
   CreditCard,
 } from "lucide-react";
 import { Reveal, RevealScale } from "@/components/Reveal";
-import Footer from "@/components/Footer";
 
 const AboutPage = () => {
   // Animation variants
-  const containerVariants: Variants = {
+  const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -29,7 +28,7 @@ const AboutPage = () => {
     },
   };
 
-  const textRevealVariants: Variants = {
+  const textRevealVariants = {
     hidden: { opacity: 0, y: 40 },
     visible: {
       opacity: 1,
@@ -41,7 +40,7 @@ const AboutPage = () => {
     },
   };
 
-  const cardVariants: Variants = {
+  const cardVariants = {
     hidden: { opacity: 0, y: 60 },
     visible: {
       opacity: 1,
@@ -58,7 +57,7 @@ const AboutPage = () => {
     },
   };
 
-  const statVariants: Variants = {
+  const statVariants = {
     hidden: { opacity: 0, scale: 0.8 },
     visible: {
       opacity: 1,
@@ -139,7 +138,7 @@ const AboutPage = () => {
               transition={{ duration: 0.2 }}
             >
               <Link
-                href={index === 0 ? "/" : index === 1 ? "/about" : "/contact"}
+                href={index === 0 ? "/" : index === 1 ? "/about" : "#"}
                 className={`uppercase tracking-widest transition-colors ${
                   index === 1 ? "text-white" : "hover:text-white"
                 }`}
@@ -396,23 +395,20 @@ const AboutPage = () => {
             >
               Start Free Trial
             </motion.button>
-            <Link href="/contact">
-              <motion.button
-                className="px-12 py-5 border border-white/20 text-white rounded-full text-[16px] font-bold hover:bg-white/5 transition-all"
-                variants={cardVariants}
-                whileHover={{ scale: 1.05, y: -4 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Talk to Sales
-              </motion.button>
-            </Link>
+            <motion.button
+              className="px-12 py-5 border border-white/20 text-white rounded-full text-[16px] font-bold hover:bg-white/5 transition-all"
+              variants={cardVariants}
+              whileHover={{ scale: 1.05, y: -4 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Talk to Sales
+            </motion.button>
           </motion.div>
         </motion.div>
       </div>
 
       {/* Footer Gradient Line */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3B79BD] to-transparent opacity-50" />
-      <Footer />
     </section>
   );
 };

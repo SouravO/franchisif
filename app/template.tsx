@@ -13,7 +13,7 @@ export default function Template({ children }: TemplateProps) {
   const [shouldShowCurtain, setShouldShowCurtain] = useState(false);
 
   // Custom cubic-bezier for premium snappy feel: [0.22, 1, 0.36, 1]
-  const curtainEase = [0.22, 1, 0.36, 1] as any;
+  const curtainEase = [0.22, 1, 0.36, 1];
 
   useEffect(() => {
     // Trigger curtain animation on route change
