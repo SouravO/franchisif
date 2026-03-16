@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, UseInViewOptions } from "framer-motion";
@@ -14,7 +14,10 @@ import {
   BarChart3,
   Globe,
   ArrowRight,
+  Mail,
+  Phone,
 } from "lucide-react";
+import Footer from "@/components/Footer";
 
 /* ─────────────────────── Animation Helpers ─────────────────────── */
 
@@ -161,7 +164,7 @@ const HeroSection = () => {
               transition={{ duration: 0.2 }}
             >
               <Link
-                href={index === 0 ? "/" : index === 1 ? "/about" : "#"}
+                href={index === 0 ? "/" : index === 1 ? "/about" : "#contact"}
                 className="hover:text-black transition-colors uppercase tracking-widest"
               >
                 {item}
@@ -284,13 +287,15 @@ const HeroSection = () => {
                 Get Started Now
               </motion.button>
             </Link>
-            <motion.button
-              className="px-10 py-4 border-2 border-gray-100 text-gray-900 rounded-full text-[15px] font-bold hover:bg-gray-50 transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Learn More
-            </motion.button>
+            <Link href="/about">
+              <motion.button
+                className="px-10 py-4 border-2 border-gray-100 text-gray-900 rounded-full text-[15px] font-bold hover:bg-gray-50 transition-all"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Learn More
+              </motion.button>
+            </Link>
           </motion.div>
         </motion.div>
 
@@ -680,14 +685,16 @@ const FeaturesGridSection = () => {
               franchises across 160+ countries.
             </p>
 
-            <motion.button
-              className="mt-4 flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#3B79BD] to-[#7355A4] text-white rounded-full text-[14px] font-bold shadow-lg hover:shadow-xl transition-shadow"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <ArrowRight className="w-4 h-4" />
-              Start Now
-            </motion.button>
+            <Link href="#contact">
+              <motion.button
+                className="mt-4 flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#3B79BD] to-[#7355A4] text-white rounded-full text-[14px] font-bold shadow-lg hover:shadow-xl transition-shadow"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <ArrowRight className="w-4 h-4" />
+                Start Now
+              </motion.button>
+            </Link>
 
             {/* Scroll hint */}
             <motion.div
@@ -778,6 +785,294 @@ export default function FranchisifyHome() {
       <FeatureShowcaseSection />
       <MissionSection />
       <FeaturesGridSection />
+      <ContactSection />
+      <Footer />
     </main>
   );
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SECTION 6 — CONTACT FORM (Dark)
+   ═══════════════════════════════════════════════════════════════════ */
+
+const ContactSection = () => {
+  const { ref, inView } = useSection();
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    company: "",
+    interest: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Construct WhatsApp message
+    const message =
+      `*New Contact Inquiry*\n\n` +
+      `*Name:* ${formData.fullName}\n` +
+      `*Email:* ${formData.email}\n` +
+      `*Phone:* ${formData.phone}\n` +
+      `*Company:* ${formData.company}\n` +
+      `*Interest:* ${formData.interest}\n\n` +
+      `*Message:*\n${formData.message}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappNumber = "1234567890"; // Placeholder from implementation plan
+
+    // Redirect to WhatsApp
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodedMessage}`,
+      "_blank",
+    );
+  };
+
+  return (
+    <section
+      id="contact"
+      ref={ref}
+      className="snap-section bg-[#1a1a2e] flex items-center relative overflow-hidden text-white"
+    >
+      <div className="absolute inset-0 radial-glow pointer-events-none opacity-40" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] radial-glow-purple opacity-20 pointer-events-none" />
+
+      <div className="flex-1 flex flex-col lg:flex-row max-w-[1400px] mx-auto w-full px-6 md:px-20 z-10 gap-16 lg:items-center py-20 lg:py-0">
+        {/* Left Side: Info */}
+        <motion.div
+          className="flex-1 lg:max-w-xl flex flex-col justify-center"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={fadeUp}
+          custom={0}
+        >
+          <p className="text-[12px] md:text-[14px] font-black text-[#3B79BD] uppercase tracking-[0.4em] mb-6">
+            Get In Touch
+          </p>
+          <h2 className="text-[48px] md:text-[64px] font-bold leading-[0.95] tracking-[-0.03em] mb-8">
+            Let&apos;s talk <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3B79BD] to-[#7355A4]">
+              expansion.
+            </span>
+          </h2>
+          <p className="text-white/40 text-[16px] md:text-[18px] font-medium leading-relaxed mb-12 max-w-[480px]">
+            Whether you&apos;re looking to franchise your existing business or
+            expand an established network, our experts are here to guide you.
+          </p>
+
+          <div className="space-y-8 mt-2">
+            <div className="flex items-center gap-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#3B79BD]/10 border border-[#3B79BD]/20 flex items-center justify-center text-[#3B79BD]">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-gray-500 text-[11px] font-bold uppercase tracking-wider mb-1">
+                  Email Us
+                </p>
+                <a
+                  href="mailto:hello@franchisify.com"
+                  className="text-lg font-medium hover:text-[#3B79BD] transition-colors"
+                >
+                  hello@franchisify.com
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#7355A4]/10 border border-[#7355A4]/20 flex items-center justify-center text-[#7355A4]">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-gray-500 text-[11px] font-bold uppercase tracking-wider mb-1">
+                  Call Us
+                </p>
+                <a
+                  href="tel:+18005550199"
+                  className="text-lg font-medium hover:text-[#7355A4] transition-colors"
+                >
+                  +1 (800) 555-0199
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-gray-500 text-[11px] font-bold uppercase tracking-wider mb-1">
+                  Headquarters
+                </p>
+                <p className="text-lg font-medium text-gray-300">
+                  100 Innovation Way, NY
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Side: Form */}
+        <motion.div
+          className="flex-1 w-full max-w-2xl mt-10 lg:mt-0"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={scaleIn}
+          custom={1}
+        >
+          <div className="bg-[#111] border border-white/5 rounded-[40px] p-8 md:p-10 relative overflow-hidden backdrop-blur-xl shadow-2xl">
+            {/* Form Glow */}
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] radial-glow opacity-30 pointer-events-none" />
+
+            <form
+              onSubmit={handleSubmit}
+              className="relative z-10 flex flex-col gap-5"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="fullName"
+                    required
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all text-sm"
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all text-sm"
+                    placeholder="john@company.com"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all text-sm"
+                    placeholder="+1 (555) 000-0000"
+                  />
+                </div>
+                <div>
+                  <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                    Company Name
+                  </label>
+                  <input
+                    type="text"
+                    name="company"
+                    required
+                    value={formData.company}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all text-sm"
+                    placeholder="Acme Corp"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                  Area of Interest
+                </label>
+                <div className="relative">
+                  <select
+                    name="interest"
+                    required
+                    value={formData.interest}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white appearance-none focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all text-sm"
+                  >
+                    <option value="" disabled className="bg-[#111] text-gray-500">
+                      Select an option...
+                    </option>
+                    <option
+                      value="Franchise My Business"
+                      className="bg-[#111] text-white"
+                    >
+                      Franchise My Business
+                    </option>
+                    <option
+                      value="Buy a Franchise"
+                      className="bg-[#111] text-white"
+                    >
+                      Buy a Franchise
+                    </option>
+                    <option
+                      value="Software Platform Inquiry"
+                      className="bg-[#111] text-white"
+                    >
+                      Software Platform Inquiry
+                    </option>
+                    <option value="Partnership" className="bg-[#111] text-white">
+                      Partnership
+                    </option>
+                    <option value="Other" className="bg-[#111] text-white">
+                      Other
+                    </option>
+                  </select>
+                  <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
+                    <ArrowRight className="w-4 h-4 rotate-90" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-400 text-[12px] font-semibold mb-2 ml-1">
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  required
+                  rows={3}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-[#3B79BD] focus:bg-white/10 transition-all resize-none text-sm"
+                  placeholder="Tell us about your goals..."
+                />
+              </div>
+
+              <motion.button
+                type="submit"
+                className="mt-2 w-full flex items-center justify-center gap-2 py-4 bg-[#3B79BD] text-white rounded-2xl text-[15px] font-bold hover:bg-[#2d6299] transition-all shadow-[0_20px_40px_-15px_rgba(59,121,189,0.4)]"
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                Send Request via WhatsApp
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </form>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
