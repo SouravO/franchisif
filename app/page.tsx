@@ -205,35 +205,35 @@ const HeroSection = () => {
         {/* Floating Info Cards */}
         <InfoCard
           icon={<Building2 className="w-4 h-4" />}
-          label="Franchises Built"
-          value="1,250+"
-          sub="Across 40+ countries"
+          label="Brands Served"
+          value="40+"
+          sub="Across India"
           className="top-[6%] left-[10%] rotate-[-4deg]"
           delay={0.1}
         />
         <InfoCard
           icon={<TrendingUp className="w-4 h-4" />}
-          label="Revenue Growth"
-          value="340%"
-          sub="Avg. partner growth"
+          label="Franchise Models"
+          value="100+"
+          sub="Successfully launched"
           dark
           className="top-[8%] right-[10%] rotate-[3deg]"
           delay={0.2}
         />
         <InfoCard
           icon={<MapPin className="w-4 h-4" />}
-          label="Locations"
-          value="8,500+"
-          sub="Global franchise locations"
+          label="Cities"
+          value="Pan India"
+          sub="Nationwide coverage"
           dark
           className="bottom-[16%] left-[8%] rotate-[2deg]"
           delay={0.3}
         />
         <InfoCard
           icon={<Users className="w-4 h-4" />}
-          label="Partners"
-          value="3,200+"
-          sub="Active franchise partners"
+          label="Categories"
+          value="10+"
+          sub="Industries covered"
           className="bottom-[14%] right-[12%] rotate-[-3deg]"
           delay={0.4}
         />
@@ -250,7 +250,7 @@ const HeroSection = () => {
             variants={fadeUp}
             custom={0}
           >
-            The New Standard of Franchising
+            The Ultimate Franchise Growth Platform
           </motion.p>
 
           <motion.h1
@@ -258,7 +258,7 @@ const HeroSection = () => {
             variants={fadeUp}
             custom={1}
           >
-            Build Your <br /> Franchise Empire
+            Transforming <br /> Franchising into <br /> the Future
           </motion.h1>
 
           <motion.p
@@ -266,8 +266,8 @@ const HeroSection = () => {
             variants={fadeUp}
             custom={2}
           >
-            We transform ambitious businesses into thriving franchise networks —
-            globally, efficiently, and with complete support at every step.
+            The ultimate franchise growth platform, empowering businesses with
+            structured solutions and AI-powered insights.
           </motion.p>
 
           <motion.div
@@ -302,7 +302,7 @@ const HeroSection = () => {
           transition={{ delay: 1.2, duration: 0.6 }}
         >
           <p className="text-[10px] font-bold uppercase tracking-[0.2em]">
-            Trusted by 5M+ Businesses
+            Trusted by 40+ Brands Across India
           </p>
           <motion.div
             className="w-[1px] h-10 bg-gradient-to-b from-gray-200 to-transparent"
@@ -354,8 +354,8 @@ const DarkTransitionSection = () => {
           variants={fadeUp}
           custom={1}
         >
-          From local shop to national chain — we handle the strategy,
-          compliance, and expansion so you can focus on what matters.
+          We create comprehensive franchise solutions — from model development
+          and legal compliance to lead generation and ongoing support.
         </motion.p>
       </div>
 
@@ -410,7 +410,7 @@ const WhoWeAreSection = () => {
             </p>
 
             <p className="text-gray-500 text-[15px] md:text-[17px] font-medium leading-relaxed mb-8">
-              We pride ourselves on our data-driven approach, leveraging market insights and industry trends to create franchise models that are not only profitable but also sustainable in the long run. Our comprehensive support system ensures that both franchisors and franchisees have the tools, knowledge, and resources needed to thrive in today's competitive business environment.
+              Our data-driven approach leverages market insights and industry trends to create franchise models that are profitable and sustainable. We are committed to meticulous market research, data-driven strategy development, and personalized consulting services.
             </p>
 
             <motion.button
@@ -447,27 +447,27 @@ const WhoWeAreSection = () => {
 
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">1,250+</p>
-                    <p className="text-[11px] font-medium text-white/70 mt-2 uppercase tracking-wide">
-                      Franchises Built
-                    </p>
-                  </div>
-                  <div>
                     <p className="text-[36px] md:text-[42px] font-black leading-[1]">40+</p>
                     <p className="text-[11px] font-medium text-white/70 mt-2 uppercase tracking-wide">
-                      Countries
+                      Brands Served
                     </p>
                   </div>
                   <div>
-                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">340%</p>
+                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">10+</p>
                     <p className="text-[11px] font-medium text-white/70 mt-2 uppercase tracking-wide">
-                      Avg Growth
+                      Industries
                     </p>
                   </div>
                   <div>
-                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">8,500+</p>
+                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">100%</p>
                     <p className="text-[11px] font-medium text-white/70 mt-2 uppercase tracking-wide">
-                      Locations
+                      Compliance
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[36px] md:text-[42px] font-black leading-[1]">Pan India</p>
+                    <p className="text-[11px] font-medium text-white/70 mt-2 uppercase tracking-wide">
+                      Coverage
                     </p>
                   </div>
                 </div>
@@ -489,7 +489,7 @@ const WhoWeAreSection = () => {
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                     Trusted By
                   </p>
-                  <p className="text-[18px] font-black text-gray-900">5M+ Businesses</p>
+                  <p className="text-[18px] font-black text-gray-900">40+ Brands</p>
                 </div>
               </div>
             </motion.div>
@@ -587,9 +587,9 @@ const FeatureShowcaseSection = () => {
       {/* Floating Feature Cards */}
       <FeatureFloatCard
         icon={<Building2 className="w-4 h-4" />}
-        title="Time to Expand"
-        value="1,500"
-        sub="New locations this year"
+        title="Franchise Models"
+        value="40+"
+        sub="Brands across India"
         dark
         className="top-[14%] left-[8%] md:left-[14%]"
         delay={1}
@@ -597,9 +597,9 @@ const FeatureShowcaseSection = () => {
       />
       <FeatureFloatCard
         icon={<BarChart3 className="w-4 h-4" />}
-        title="Weekly Revenue"
-        value="897.00"
-        sub="Week 4, July"
+        title="Lead Generation"
+        value="100%"
+        sub="Conversion focused"
         dark
         className="top-[12%] right-[8%] md:right-[14%]"
         delay={2}
@@ -607,9 +607,9 @@ const FeatureShowcaseSection = () => {
       />
       <FeatureFloatCard
         icon={<Globe className="w-4 h-4" />}
-        title="Franchise License"
-        value="35,900.50"
-        sub="License #5982 · 08/29"
+        title="Legal Compliance"
+        value="End-to-End"
+        sub="Docs & agreements"
         dark={false}
         className="bottom-[14%] left-[6%] md:left-[12%]"
         delay={3}
@@ -617,9 +617,9 @@ const FeatureShowcaseSection = () => {
       />
       <FeatureFloatCard
         icon={<Users className="w-4 h-4" />}
-        title="Active Partners"
-        value="35,900.50"
-        sub="950 AM · 2,345 PM"
+        title="Industries Covered"
+        value="10+"
+        sub="Diverse categories"
         dark={false}
         className="bottom-[14%] right-[6%] md:right-[11%]"
         delay={4}
@@ -692,8 +692,8 @@ const MissionSection = () => {
               variants={fadeUp}
               custom={1}
             >
-              We believe every great business deserves to become a franchise —
-              easily and globally.
+              To democratize business ownership by making franchising accessible,
+              transparent, and profitable for all.
             </motion.h3>
             <motion.p
               className="text-white/40 text-[13px] md:text-[15px] leading-relaxed font-medium"
@@ -702,9 +702,9 @@ const MissionSection = () => {
               variants={fadeUp}
               custom={2}
             >
-              Franchisify&apos;s platform empowers you to replicate your proven
-              model, expand into new markets, and manage franchisees — all while
-              simplifying operations for you and your partners.
+              We are committed to meticulous market research, data-driven strategy
+              development, and personalized consulting that creates a thriving
+              franchise ecosystem across India.
             </motion.p>
           </div>
         </div>
@@ -713,188 +713,292 @@ const MissionSection = () => {
   );
 };
 
-/* ═══════════════════════════════════════════════════════════════════
-   SECTION 5 — Features Grid (Light)
-   ═══════════════════════════════════════════════════════════════════ */
-
 const FeaturesGridSection = () => {
   const { ref, inView } = useSection();
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [scrollWidth, setScrollWidth] = React.useState(0);
 
-  React.useEffect(() => {
-    if (scrollRef.current) {
-      setScrollWidth(
-        scrollRef.current.scrollWidth - scrollRef.current.offsetWidth,
-      );
-    }
-  }, [inView]);
-
-  const features = [
+  const services = [
     {
       icon: <Shield className="w-5 h-5" />,
-      title: "100% compliance,\neverywhere",
-      description:
-        "Navigate local franchise laws, regulations, and contracts with complete confidence.",
-      dark: true,
-      accent: "#3B79BD",
+      title: "Franchise Model Development",
+      description: "High ROI-driven systems, unit-level P&L structuring, and breakeven analysis.",
+      accent: "#1a1a2e",
+      bg: "#1a1a2e08",
     },
     {
       icon: <Zap className="w-5 h-5" />,
-      title: "Effortless\nonboarding",
-      description:
-        "Digitally onboard new franchisees quickly for a seamless start to their journey.",
-      dark: false,
+      title: "Legal Support",
+      description: "End-to-end documentation, agreements, and full legal compliance.",
       accent: "#7355A4",
+      bg: "#7355A408",
     },
     {
       icon: <BarChart3 className="w-5 h-5" />,
-      title: "Real-time\nanalytics",
-      description:
-        "Track franchisee performance, revenue, and KPIs across your entire network in real time.",
-      dark: true,
-      accent: "#7355A4",
+      title: "Lead Generation & Franchise Selling",
+      description: "Targeted marketing to attract and convert the right franchise partners.",
+      accent: "#2D9B7A",
+      bg: "#2D9B7A08",
     },
     {
       icon: <MapPin className="w-5 h-5" />,
-      title: "Territory\nmapping",
-      description:
-        "AI-powered territory analysis to identify the best markets and prevent franchise overlap.",
-      dark: false,
+      title: "Operational Strategies",
+      description: "Step-by-step guidance for brand consistency and scalable operations.",
       accent: "#3B79BD",
+      bg: "#3B79BD08",
     },
     {
       icon: <Globe className="w-5 h-5" />,
-      title: "Brand\nprotection",
-      description:
-        "Ensure brand consistency across all locations with centralized asset management and guidelines.",
-      dark: true,
-      accent: "#3B79BD",
+      title: "Franchise Design & Visuals",
+      description: "Brand-aligned systems ensuring operational consistency across India.",
+      accent: "#7355A4",
+      bg: "#7355A408",
     },
     {
       icon: <TrendingUp className="w-5 h-5" />,
-      title: "Growth\ntools",
-      description:
-        "Marketing automation, lead generation, and CRM tools built specifically for franchise expansion.",
-      dark: false,
-      accent: "#7355A4",
+      title: "Market & Territory Analysis",
+      description: "Data-driven market insights to identify prime locations and opportunities.",
+      accent: "#1a1a2e",
+      bg: "#1a1a2e08",
     },
   ];
 
   return (
     <section
       ref={ref}
-      className="snap-section bg-white flex items-center relative overflow-hidden"
+      className="snap-section bg-white flex flex-col items-center justify-center relative overflow-hidden px-6 md:px-12 lg:px-16 py-16"
     >
-      <div className="w-full">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 lg:gap-0">
-          {/* Left — Headline + CTA (fixed side) */}
+      {/* Subtle background glows */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#1a1a2e]/5 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="relative z-10 w-full max-w-[1200px]">
+        {/* Header */}
+        <motion.div
+          className="text-center mb-10"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={fadeUp}
+          custom={0}
+        >
+          <motion.p
+            className="text-[11px] md:text-[13px] font-black text-[#3B79BD] uppercase tracking-[0.35em] mb-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.6, ease, delay: 0.1 }}
+          >
+            Services We Offer
+          </motion.p>
+          <h2 className="text-[36px] sm:text-[46px] md:text-[56px] font-bold leading-[0.9] tracking-[-0.03em] text-black">
+            Comprehensive <span className="text-[#3B79BD]">Franchise</span> Solutions
+          </h2>
+          <p className="text-gray-400 text-[15px] md:text-[17px] font-medium mt-3 max-w-[520px] mx-auto leading-relaxed">
+            Everything you need to build, launch, and scale a successful franchise — under one roof.
+          </p>
+        </motion.div>
+
+        {/* Services Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((s, i) => (
+            <motion.div
+              key={s.title}
+              className="group relative rounded-[24px] p-6 bg-white border border-gray-100 hover:border-gray-200 overflow-hidden transition-all duration-500 shadow-[0_2px_16px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)]"
+              initial="hidden"
+              animate={inView ? "visible" : "hidden"}
+              variants={fadeUp}
+              custom={i * 0.08 + 0.2}
+              whileHover={{ y: -4, transition: { duration: 0.3, ease } }}
+            >
+              {/* Hover glow */}
+              <div
+                className="absolute -top-16 -right-16 w-32 h-32 rounded-full blur-[60px] opacity-0 group-hover:opacity-25 transition-opacity duration-700 pointer-events-none"
+                style={{ backgroundColor: s.accent }}
+              />
+
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3"
+                style={{ backgroundColor: s.bg, color: s.accent }}
+              >
+                {s.icon}
+              </div>
+              <h3 className="text-[15px] md:text-[17px] font-bold leading-[1.2] tracking-[-0.01em] text-gray-900 mb-2">
+                {s.title}
+              </h3>
+              <p className="text-gray-400 text-[12px] md:text-[13px] font-medium leading-relaxed">
+                {s.description}
+              </p>
+
+              {/* Corner arrow on hover */}
+              <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-400 translate-y-1 group-hover:translate-y-0">
+                <div className="w-7 h-7 rounded-full flex items-center justify-center border border-gray-100" style={{ color: s.accent }}>
+                  <ArrowRight className="w-3 h-3" />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          className="mt-8 text-center"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={fadeUp}
+          custom={0.8}
+        >
+          <motion.button
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#1a1a2e] text-white rounded-full text-[14px] font-bold shadow-xl hover:shadow-2xl transition-all"
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Learn More About Our Services
+            <ArrowRight className="w-4 h-4" />
+          </motion.button>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+/* ═══════════════════════════════════════════════════════════════════
+   SECTION 6 — Contact Us (White)
+   ═══════════════════════════════════════════════════════════════════ */
+
+const ContactUsSection = () => {
+  const { ref, inView } = useSection();
+
+  const states = [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
+  ];
+
+  const investmentRanges = [
+    "Below 5 Lakhs", "5-10 Lakhs", "10-20 Lakhs", "20-50 Lakhs", "Above 50 Lakhs"
+  ];
+
+  return (
+    <section
+      ref={ref}
+      className="snap-section bg-white flex items-center justify-center relative overflow-hidden py-20"
+    >
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1a1a2e]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="relative z-10 w-full max-w-[1200px] px-6 md:px-12 lg:px-16">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Left Side - Info */}
           <motion.div
-            className="flex-shrink-0 w-full lg:w-[380px] px-6 md:px-12 lg:pl-16 lg:pr-8"
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
             variants={fadeUp}
             custom={0}
           >
-            <h2 className="text-[38px] sm:text-[48px] md:text-[56px] font-bold leading-[0.95] tracking-[-0.03em] text-black mb-6">
-              Build
-              <br />
-              and scale
-              <br />
-              franchises
-              <br />
-              <span className="text-[#3B79BD]">anywhere</span>
+            <motion.p
+              className="text-[11px] md:text-[13px] font-black text-[#1a1a2e] uppercase tracking-[0.35em] mb-5"
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, ease, delay: 0.1 }}
+            >
+              Enquire Now
+            </motion.p>
+            <h2 className="text-[42px] sm:text-[56px] md:text-[64px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-10">
+              Contact <span className="text-[#1a1a2e]">Us</span>
             </h2>
-            <p className="text-gray-400 text-[14px] md:text-[15px] font-medium leading-relaxed max-w-[340px] mb-4">
-              Growing your brand across borders?
-              <br />
-              Franchisify makes it fast and easy to{" "}
-              <span className="text-[#3B79BD] font-semibold bg-[#3B79BD]/5 px-1.5 py-0.5 rounded">
-                launch and manage
-              </span>{" "}
-              franchises across 160+ countries.
-            </p>
 
-            <motion.button
-              className="mt-4 flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#3B79BD] to-[#7355A4] text-white rounded-full text-[14px] font-bold shadow-lg hover:shadow-xl transition-shadow"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <ArrowRight className="w-4 h-4" />
-              Start Now
-            </motion.button>
+            <div className="flex gap-6 items-start max-w-md">
+              <div className="w-12 h-12 rounded-2xl bg-[#1a1a2e]/5 flex items-center justify-center flex-shrink-0">
+                <MapPin className="w-6 h-6 text-[#1a1a2e]" />
+              </div>
+              <div>
+                <p className="text-gray-900 font-bold text-lg mb-2">Our Office</p>
+                <p className="text-gray-500 leading-relaxed font-medium">
+                  Startup Park, Sidharata Colony, Santhosapuram, Koramangala 2nd Block, Koramangala, Bengaluru, Karnataka 560068
+                </p>
+                <p className="text-gray-400 text-sm mt-2 font-medium">📞 +91 9035854093 &nbsp;|&nbsp; ✉ info@franchisify.in</p>
+              </div>
+            </div>
 
-            {/* Scroll hint */}
-            <motion.div
-              className="hidden lg:flex items-center gap-2 mt-8 text-gray-300"
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ delay: 0.8 }}
-            >
-              <div className="w-8 h-[1px] bg-gray-200" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em]">
-                Drag to explore
-              </p>
-              <ArrowRight className="w-3 h-3" />
-            </motion.div>
+            <div className="mt-12 p-8 bg-gray-50 rounded-[32px] border border-gray-100 hidden lg:block">
+              <p className="text-gray-400 text-sm font-medium mb-4 uppercase tracking-widest">Let&apos;s Start Your Franchise Journey</p>
+              <h3 className="text-2xl font-bold text-black mb-2">Ready to expand?</h3>
+              <p className="text-gray-500 mb-6 font-medium">Ready to transform your business? Get in touch with our experts — Mon–Fri, 9am–6pm.</p>
+              <div className="flex gap-4">
+                <div className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center shadow-sm">
+                  <Globe className="w-4 h-4 text-[#1a1a2e]" />
+                </div>
+                <div className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center shadow-sm">
+                  <Zap className="w-4 h-4 text-[#1a1a2e]" />
+                </div>
+                <div className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center shadow-sm">
+                  <Users className="w-4 h-4 text-[#1a1a2e]" />
+                </div>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Right — Horizontal scrolling cards */}
-          <div
-            className="flex-1 overflow-hidden w-full lg:w-auto"
-            ref={scrollRef}
+          {/* Right Side - Form */}
+          <motion.div
+            className="bg-white p-8 md:p-10 rounded-[40px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-gray-50"
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={scaleIn}
+            custom={1}
           >
-            <motion.div
-              className="flex gap-5 pl-6 lg:pl-0 pr-12 cursor-grab active:cursor-grabbing"
-              drag="x"
-              dragConstraints={{ right: 0, left: -scrollWidth }}
-              dragElastic={0.08}
-              dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-            >
-              {features.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  className={`flex-shrink-0 w-[280px] md:w-[300px] rounded-[28px] p-7 min-h-[320px] flex flex-col justify-between select-none
-                    ${
-                      f.dark
-                        ? "bg-[#1a1a2e] text-white"
-                        : "bg-white border border-gray-100 text-gray-900 shadow-[0_4px_30px_-8px_rgba(0,0,0,0.06)]"
-                    }`}
-                  initial="hidden"
-                  animate={inView ? "visible" : "hidden"}
-                  variants={fadeUp}
-                  custom={i * 0.8 + 0.5}
+            <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Name</label>
+                <input 
+                  type="text" 
+                  placeholder="Your Name" 
+                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Email</label>
+                <input 
+                  type="email" 
+                  placeholder="your@email.com" 
+                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Mobile</label>
+                <input 
+                  type="tel" 
+                  placeholder="+91 00000 00000" 
+                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Select State</label>
+                <select className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium appearance-none">
+                  <option value="">Select State</option>
+                  {states.map(state => <option key={state} value={state}>{state}</option>)}
+                </select>
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Select Investment Range</label>
+                <select className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium appearance-none">
+                  <option value="">Select Range</option>
+                  {investmentRanges.map(range => <option key={range} value={range}>{range}</option>)}
+                </select>
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Query (Optional)</label>
+                <textarea 
+                  rows={4} 
+                  placeholder="Tell us about your requirements..." 
+                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium resize-none"
+                />
+              </div>
+              <div className="md:col-span-2 mt-2">
+                <motion.button
+                  className="w-full py-5 bg-[#1a1a2e] text-white rounded-2xl font-bold text-lg shadow-[0_20px_40px_-12px_rgba(26,26,46,0.2)] hover:shadow-[0_24px_48px_-12px_rgba(26,26,46,0.3)] transition-all flex items-center justify-center gap-3"
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <div
-                    className={`w-11 h-11 rounded-2xl flex items-center justify-center mb-auto`}
-                    style={{
-                      backgroundColor: f.dark
-                        ? `${f.accent}20`
-                        : `${f.accent}10`,
-                      color: f.accent,
-                    }}
-                  >
-                    {f.icon}
-                  </div>
-                  <div className="mt-6">
-                    <h3 className="text-[26px] md:text-[30px] font-bold leading-[1.05] tracking-[-0.02em] mb-3 whitespace-pre-line">
-                      {f.title}
-                    </h3>
-                    <p
-                      className={`text-[13px] font-medium leading-relaxed ${
-                        f.dark ? "text-white/40" : "text-gray-400"
-                      }`}
-                    >
-                      {f.description}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* End spacer */}
-              <div className="flex-shrink-0 w-4" />
-            </motion.div>
-          </div>
+                  Book Your Slot via WhatsApp!
+                  <ArrowRight className="w-5 h-5" />
+                </motion.button>
+              </div>
+            </form>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -907,6 +1011,211 @@ const FeaturesGridSection = () => {
 
 import WhyChooseFranchisify from "@/components/WhyChooseFranchisify";
 
+/* ═══════════════════════════════════════════════════════════════════
+   FOOTER SECTION
+   ═══════════════════════════════════════════════════════════════════ */
+
+const FooterSection = () => {
+  const { ref, inView } = useSection();
+
+  const socialLinks = [
+    {
+      label: "Instagram",
+      href: "https://instagram.com/franchisify.in",
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      ),
+    },
+    {
+      label: "Facebook",
+      href: "https://facebook.com/franchisify.in",
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      ),
+    },
+    {
+      label: "LinkedIn",
+      href: "https://linkedin.com/company/franchisify",
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      ),
+    },
+    {
+      label: "YouTube",
+      href: "https://youtube.com/@franchisify",
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      ),
+    },
+    {
+      label: "X",
+      href: "https://x.com/franchisify",
+      icon: (
+        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.626L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <section
+      ref={ref}
+      className="bg-[#0d0d1a] dark-section flex flex-col justify-between relative overflow-hidden px-6 md:px-12 lg:px-20 pt-14 pb-8"
+      style={{ minHeight: "50vh", scrollSnapAlign: "start", scrollSnapStop: "always", flexShrink: 0, width: "100%" }}
+    >
+      {/* Ambient glows */}
+      <div className="absolute top-0 left-1/4 w-[400px] h-[200px] bg-[#3B79BD]/8 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[300px] h-[200px] bg-[#7355A4]/8 blur-[80px] rounded-full pointer-events-none" />
+
+      {/* Top gradient line */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3B79BD]/40 to-transparent" />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto w-full">
+        {/* Main footer grid */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={fadeUp}
+          custom={0}
+        >
+          {/* Brand column */}
+          <div className="lg:col-span-1">
+            <Image src="/logo.png" alt="Franchisify" width={56} height={56} className="mb-4 brightness-0 invert" />
+            <p className="text-white/40 text-[13px] font-medium leading-relaxed max-w-[240px]">
+              Transforming businesses into successful franchises with expert guidance and comprehensive solutions.
+            </p>
+            {/* Social icons */}
+            <div className="flex items-center gap-3 mt-6">
+              {socialLinks.map((s) => (
+                <motion.a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {s.icon}
+                </motion.a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Quick Links</p>
+            <ul className="space-y-3">
+              {[
+                { label: "Home", href: "/" },
+                { label: "About Us", href: "/about" },
+                { label: "Services", href: "/#services" },
+                { label: "Contact", href: "/#contact" },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link
+                    href={l.href}
+                    className="text-white/50 text-[14px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
+                  >
+                    <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300">
+                      <ArrowRight className="w-3 h-3 text-[#3B79BD]" />
+                    </span>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Legal</p>
+            <ul className="space-y-3">
+              {[
+                { label: "Privacy Policy", href: "/privacy" },
+                { label: "Terms & Conditions", href: "/terms" },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link
+                    href={l.href}
+                    className="text-white/50 text-[14px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
+                  >
+                    <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300">
+                      <ArrowRight className="w-3 h-3 text-[#3B79BD]" />
+                    </span>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Connect With Us</p>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#3B79BD]" />
+                </div>
+                <p className="text-white/40 text-[13px] font-medium leading-relaxed">
+                  Startup Park, Sidharata Colony, Koramangala 2nd Block, Bengaluru, Karnataka 560068
+                </p>
+              </li>
+              <li>
+                <a href="tel:+919035854093" className="flex items-center gap-3 group">
+                  <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-3.5 h-3.5 text-[#3B79BD]" />
+                  </div>
+                  <span className="text-white/50 text-[13px] font-medium group-hover:text-white transition-colors">+91 9035854093</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@franchisify.in" className="flex items-center gap-3 group">
+                  <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
+                    <Globe className="w-3.5 h-3.5 text-[#3B79BD]" />
+                  </div>
+                  <span className="text-white/50 text-[13px] font-medium group-hover:text-white transition-colors">info@franchisify.in</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </motion.div>
+
+        {/* Divider */}
+        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
+
+        {/* Bottom bar */}
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-between gap-4"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={fadeUp}
+          custom={0.4}
+        >
+          <p className="text-white/20 text-[12px] font-medium">
+            © 2026 Ique Ventures. All Rights Reserved.
+          </p>
+          <p className="text-white/15 text-[11px] font-medium tracking-wide">
+            Serving clients across India with franchise development and legal documentation.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
 export default function FranchisifyHome() {
   return (
     <main className="snap-container">
@@ -914,8 +1223,11 @@ export default function FranchisifyHome() {
       <DarkTransitionSection />
       <WhoWeAreSection />
       <FeatureShowcaseSection />
+      <FeaturesGridSection />
       <MissionSection />
       <WhyChooseFranchisify />
+      <ContactUsSection />
+      <FooterSection />
     </main>
   );
 }

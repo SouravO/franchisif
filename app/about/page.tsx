@@ -16,6 +16,8 @@ import {
 import { Reveal, RevealScale } from "@/components/Reveal";
 
 const AboutPage = () => {
+  const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -35,7 +37,7 @@ const AboutPage = () => {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: [0.22, 1, 0.36, 1],
+        ease,
       },
     },
   };
@@ -47,13 +49,13 @@ const AboutPage = () => {
       y: 0,
       transition: {
         duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
+        ease,
       },
     },
     hover: {
       y: -12,
       scale: 1.02,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.5, ease },
     },
   };
 
@@ -64,7 +66,7 @@ const AboutPage = () => {
       scale: 1,
       transition: {
         duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        ease,
       },
     },
   };
@@ -168,18 +170,18 @@ const AboutPage = () => {
             className="text-[60px] md:text-[80px] font-bold leading-[0.9] tracking-[-0.03em] text-white mb-8"
             variants={textRevealVariants}
           >
-            Building the Future of <br />
+            About <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3B79BD] to-[#7355A4]">
-              Global Franchising
+              Franchisify
             </span>
           </motion.h1>
           <motion.p
             className="text-gray-400 text-[18px] md:text-[20px] font-medium max-w-[700px] leading-relaxed mx-auto"
             variants={textRevealVariants}
           >
-            We empower businesses to expand globally with seamless payment
-            solutions, intelligent financial tools, and unmatched support across
-            borders.
+            Your trusted partner in franchise development and business growth.
+            We serve as the bridge between innovative business concepts and
+            ambitious entrepreneurs seeking proven business models.
           </motion.p>
         </motion.div>
 
@@ -195,27 +197,27 @@ const AboutPage = () => {
             {[
               {
                 icon: Globe,
-                title: "Global Reach",
+                title: "Premier Consulting Platform",
                 description:
-                  "Operate in 190+ countries with localized payment methods and currency support tailored to your franchise needs.",
+                  "Franchisify is a premier franchise consulting and development platform dedicated to revolutionizing the franchising landscape in India.",
                 color: "#3B79BD",
                 bgColor: "rgba(59, 121, 189, 0.1)",
                 delay: 0,
               },
               {
                 icon: Shield,
-                title: "Secure & Compliant",
+                title: "Legal & Compliance",
                 description:
-                  "Bank-level security with PCI DSS certification and compliance with international financial regulations.",
+                  "Our team ensures full legal compliance with end-to-end documentation and agreements, making franchising safe and smooth for all parties.",
                 color: "#7355A4",
                 bgColor: "rgba(115, 85, 164, 0.1)",
                 delay: 0.1,
               },
               {
                 icon: TrendingUp,
-                title: "Real-Time Analytics",
+                title: "Data-Driven Strategy",
                 description:
-                  "Track every transaction with powerful dashboards and insights to optimize your franchise performance.",
+                  "We leverage market insights and industry trends to create franchise models that are not only profitable but also sustainable in the long run.",
                 color: "#2D9B7A",
                 bgColor: "rgba(45, 155, 122, 0.1)",
                 delay: 0.2,
@@ -263,10 +265,10 @@ const AboutPage = () => {
 
             <div className="grid md:grid-cols-4 gap-12 text-center relative z-10">
               {[
-                { value: "5M+", label: "Active Users", color: "#3B79BD" },
-                { value: "190+", label: "Countries", color: "#7355A4" },
-                { value: "150+", label: "Currencies", color: "#2D9B7A" },
-                { value: "24/7", label: "Support", color: "#E8A84C" },
+                { value: "40+", label: "Brands Served", color: "#3B79BD" },
+                { value: "10+", label: "Industries", color: "#7355A4" },
+                { value: "100%", label: "Compliance", color: "#2D9B7A" },
+                { value: "Pan India", label: "Coverage", color: "#E8A84C" },
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}
@@ -307,30 +309,30 @@ const AboutPage = () => {
           {[
             {
               icon: Zap,
-              title: "Lightning Fast",
+              title: "Franchise Model Development",
               description:
-                "Process payments in milliseconds with our optimized global infrastructure.",
+                "We create structured financial models with high ROI-driven franchise systems, unit-level P&L structuring, and breakeven analysis.",
               color: "#F59E0B",
             },
             {
               icon: Users,
-              title: "Dedicated Support",
+              title: "Dedicated Support Team",
               description:
-                "Get personalized assistance from our team of franchise experts anytime.",
+                "Get personalized assistance from our team of franchise experts at every stage of your journey.",
               color: "#EF4444",
             },
             {
               icon: CreditCard,
-              title: "Multi-Currency Cards",
+              title: "Lead Generation & Sales",
               description:
-                "Physical and virtual cards that work seamlessly across 190+ countries.",
+                "Targeted marketing strategies to attract and convert potential franchisees and connect you with the right partners.",
               color: "#3B79BD",
             },
             {
               icon: ArrowRight,
-              title: "Easy Integration",
+              title: "Operational Strategies",
               description:
-                "Connect with your existing tools and platforms in minutes, not months.",
+                "Step-by-step guidance to streamline your franchise operations, ensuring brand consistency and scalability.",
               color: "#7355A4",
             },
           ].map((feature) => (
@@ -380,8 +382,8 @@ const AboutPage = () => {
             className="text-gray-400 text-lg mb-10 max-w-[600px] mx-auto"
             variants={textRevealVariants}
           >
-            Join thousands of franchises already using our platform to scale
-            globally.
+            Join 40+ brands already using our platform to grow their franchise
+            network across India.
           </motion.p>
           <motion.div
             className="flex flex-col sm:flex-row gap-6 justify-center"
@@ -393,7 +395,7 @@ const AboutPage = () => {
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.98 }}
             >
-              Start Free Trial
+              Get Started
             </motion.button>
             <motion.button
               className="px-12 py-5 border border-white/20 text-white rounded-full text-[16px] font-bold hover:bg-white/5 transition-all"
@@ -401,7 +403,7 @@ const AboutPage = () => {
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.98 }}
             >
-              Talk to Sales
+              Talk to an Expert
             </motion.button>
           </motion.div>
         </motion.div>
