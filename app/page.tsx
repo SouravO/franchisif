@@ -75,11 +75,10 @@ const InfoCard = ({
   delay = 0,
 }: InfoCardProps) => (
   <motion.div
-    className={`absolute w-[200px] p-5 rounded-[24px] z-20 cursor-default select-none
-      ${
-        dark
-          ? "bg-[#2d2d44] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.35)] text-white"
-          : "bg-white border border-gray-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] text-gray-900"
+    className={`hidden lg:block absolute w-[180px] xl:w-[200px] p-4 xl:p-5 rounded-[24px] z-20 cursor-default select-none
+      ${dark
+        ? "bg-[#2d2d44] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.35)] text-white"
+        : "bg-white border border-gray-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] text-gray-900"
       } ${className}`}
     initial={{ opacity: 0, y: 40 }}
     animate={{ opacity: 1, y: 0 }}
@@ -98,9 +97,8 @@ const InfoCard = ({
         {icon}
       </div>
       <p
-        className={`text-[10px] uppercase font-bold tracking-wider ${
-          dark ? "text-gray-400" : "text-gray-400"
-        }`}
+        className={`text-[10px] uppercase font-bold tracking-wider ${dark ? "text-gray-400" : "text-gray-400"
+          }`}
       >
         {label}
       </p>
@@ -136,7 +134,7 @@ const HeroSection = () => {
     >
       {/* Nav */}
       <motion.nav
-        className="w-full flex justify-between items-center px-6 md:px-20 py-7 z-50 relative"
+        className="w-full flex justify-between items-center px-5 md:px-20 py-5 md:py-7 z-50 relative"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease, delay: 0.1 }}
@@ -145,9 +143,10 @@ const HeroSection = () => {
           className="flex items-center gap-2 cursor-pointer"
           whileHover={{ scale: 1.02 }}
         >
-          <Image src="/logo.png" alt="Franchisify Logo" width={70} height={70} />
+          <Image src="/logo.png" alt="Franchisify Logo" width={56} height={56} className="md:w-[70px] md:h-[70px]" />
         </motion.div>
 
+        {/* Desktop nav */}
         <motion.div
           className="hidden lg:flex items-center gap-14 text-[13px] font-bold text-gray-400"
           initial={{ opacity: 0 }}
@@ -169,6 +168,12 @@ const HeroSection = () => {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Mobile nav links */}
+        <div className="flex lg:hidden items-center gap-5 text-[11px] font-bold text-gray-400">
+          <Link href="/about" className="hover:text-black transition-colors uppercase tracking-widest">About</Link>
+          <Link href="#contact" className="px-4 py-2 bg-black text-white rounded-full text-[11px] font-bold">Contact</Link>
+        </div>
       </motion.nav>
 
       {/* Hero Content */}
@@ -254,15 +259,15 @@ const HeroSection = () => {
           </motion.p>
 
           <motion.h1
-            className="text-[52px] sm:text-[64px] md:text-[76px] font-bold leading-[0.88] tracking-[-0.04em] text-black mb-8"
+            className="text-[40px] sm:text-[52px] md:text-[76px] font-bold leading-[0.88] tracking-[-0.04em] text-black mb-5 md:mb-8"
             variants={fadeUp}
             custom={1}
           >
-            Transforming <br /> Franchising into <br /> the Future
+            Transforming <br /> Franchising <br className="sm:hidden" /> into <br className="hidden sm:block" /> the Future
           </motion.h1>
 
           <motion.p
-            className="text-gray-400 text-[15px] md:text-[17px] font-medium max-w-[480px] leading-relaxed mb-10"
+            className="text-gray-400 text-[13px] md:text-[17px] font-medium max-w-[420px] leading-relaxed mb-7 md:mb-10 px-2 md:px-0"
             variants={fadeUp}
             custom={2}
           >
@@ -271,32 +276,54 @@ const HeroSection = () => {
           </motion.p>
 
           <motion.div
-            className="flex flex-col sm:flex-row gap-5"
+            className="flex flex-row gap-3 sm:gap-5"
             variants={fadeUp}
             custom={3}
           >
             <Link href="/about">
               <motion.button
-                className="px-10 py-4 bg-black text-white rounded-full text-[15px] font-bold shadow-xl hover:shadow-2xl"
+                className="px-7 sm:px-10 py-3.5 sm:py-4 bg-black text-white rounded-full text-[13px] sm:text-[15px] font-bold shadow-xl hover:shadow-2xl"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
               >
-                Get Started Now
+                Get Started
               </motion.button>
             </Link>
             <motion.button
-              className="px-10 py-4 border-2 border-gray-100 text-gray-900 rounded-full text-[15px] font-bold hover:bg-gray-50 transition-all"
+              className="px-7 sm:px-10 py-3.5 sm:py-4 border-2 border-gray-100 text-gray-900 rounded-full text-[13px] sm:text-[15px] font-bold hover:bg-gray-50 transition-all"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
             >
               Learn More
             </motion.button>
           </motion.div>
+
+          {/* Mobile-only stat pills */}
+          <motion.div
+            className="flex lg:hidden gap-3 mt-8 flex-wrap justify-center"
+            variants={fadeUp}
+            custom={4}
+          >
+            {[
+              { icon: <Building2 className="w-3.5 h-3.5" />, label: "40+ Brands" },
+              { icon: <TrendingUp className="w-3.5 h-3.5" />, label: "100+ Models" },
+              { icon: <MapPin className="w-3.5 h-3.5" />, label: "Pan India" },
+              { icon: <Users className="w-3.5 h-3.5" />, label: "10+ Industries" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-100 bg-white shadow-sm text-[12px] font-bold text-gray-700"
+              >
+                <span className="text-[#3B79BD]">{stat.icon}</span>
+                {stat.label}
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
 
         {/* Bottom Scroll Indicator */}
         <motion.div
-          className="absolute bottom-8 flex flex-col items-center gap-3 text-gray-300"
+          className="absolute bottom-6 md:bottom-8 flex flex-col items-center gap-3 text-gray-300"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
@@ -305,7 +332,7 @@ const HeroSection = () => {
             Trusted by 40+ Brands Across India
           </p>
           <motion.div
-            className="w-[1px] h-10 bg-gradient-to-b from-gray-200 to-transparent"
+            className="w-[1px] h-8 md:h-10 bg-gradient-to-b from-gray-200 to-transparent"
             animate={{ scaleY: [1, 1.3, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           />
@@ -337,7 +364,7 @@ const DarkTransitionSection = () => {
       {/* Text */}
       <div className="text-center z-10 px-4">
         <motion.h2
-          className="text-[56px] sm:text-[72px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]"
+          className="text-[40px] sm:text-[60px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}
@@ -381,8 +408,8 @@ const WhoWeAreSection = () => {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#3B79BD]/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[100px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-[1200px] px-6 md:px-12 lg:px-16 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="relative z-10 w-full max-w-[1200px] px-5 md:px-12 lg:px-16 py-10 md:py-20">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
           {/* Left — Headline */}
           <motion.div
             initial="hidden"
@@ -399,18 +426,18 @@ const WhoWeAreSection = () => {
               Who We Are
             </motion.p>
 
-            <h2 className="text-[42px] sm:text-[56px] md:text-[64px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-6">
+            <h2 className="text-[32px] sm:text-[44px] md:text-[64px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-4 md:mb-6">
               Revolutionizing
               <br />
               <span className="text-[#3B79BD]">Franchising</span> in India
             </h2>
 
-            <p className="text-gray-500 text-[15px] md:text-[17px] font-medium leading-relaxed mb-6">
-              Franchisify is a premier franchise consulting and development platform dedicated to revolutionizing the franchising landscape in India. We serve as the bridge between innovative business concepts and ambitious entrepreneurs seeking proven business models.
+            <p className="text-gray-500 text-[13px] md:text-[17px] font-medium leading-relaxed mb-4 md:mb-6">
+              Franchisify is a premier franchise consulting and development platform dedicated to revolutionizing the franchising landscape in India. We serve as the bridge between innovative business concepts and ambitious entrepreneurs.
             </p>
 
-            <p className="text-gray-500 text-[15px] md:text-[17px] font-medium leading-relaxed mb-8">
-              Our data-driven approach leverages market insights and industry trends to create franchise models that are profitable and sustainable. We are committed to meticulous market research, data-driven strategy development, and personalized consulting services.
+            <p className="hidden md:block text-gray-500 text-[15px] md:text-[17px] font-medium leading-relaxed mb-8">
+              Our data-driven approach leverages market insights and industry trends to create franchise models that are profitable and sustainable.
             </p>
 
             <motion.button
@@ -474,9 +501,9 @@ const WhoWeAreSection = () => {
               </div>
             </div>
 
-            {/* Floating accent card */}
+            {/* Floating accent card - hidden on mobile */}
             <motion.div
-              className="absolute -bottom-6 -left-6 bg-white border border-gray-100 rounded-[24px] p-5 shadow-xl"
+              className="hidden sm:block absolute -bottom-6 -left-6 bg-white border border-gray-100 rounded-[24px] p-5 shadow-xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: 0.6 }}
@@ -526,11 +553,10 @@ const FeatureFloatCard = ({
   inView,
 }: FeatureFloatCardProps) => (
   <motion.div
-    className={`absolute w-[190px] p-5 rounded-[22px] z-20 cursor-default select-none
-      ${
-        dark
-          ? "bg-white text-gray-900 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.15)]"
-          : "bg-[#2d2d44] text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.4)]"
+    className={`hidden md:block absolute w-[160px] lg:w-[190px] p-4 lg:p-5 rounded-[22px] z-20 cursor-default select-none
+      ${dark
+        ? "bg-white text-gray-900 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.15)]"
+        : "bg-[#2d2d44] text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.4)]"
       } ${className}`}
     initial="hidden"
     animate={inView ? "visible" : "hidden"}
@@ -558,10 +584,17 @@ const FeatureFloatCard = ({
 const FeatureShowcaseSection = () => {
   const { ref, inView } = useSection();
 
+  const mobileCards = [
+    { icon: <Building2 className="w-4 h-4" />, title: "Franchise Models", value: "40+", sub: "Brands across India" },
+    { icon: <BarChart3 className="w-4 h-4" />, title: "Lead Generation", value: "100%", sub: "Conversion focused" },
+    { icon: <Globe className="w-4 h-4" />, title: "Legal Compliance", value: "End-to-End", sub: "Docs & agreements" },
+    { icon: <Users className="w-4 h-4" />, title: "Industries", value: "10+", sub: "Diverse categories" },
+  ];
+
   return (
     <section
       ref={ref}
-      className="snap-section bg-[#1a1a2e] dark-section flex items-center justify-center relative"
+      className="snap-section bg-[#1a1a2e] dark-section flex flex-col items-center justify-center relative"
     >
       {/* Concentric circles */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
@@ -577,14 +610,37 @@ const FeatureShowcaseSection = () => {
         variants={fadeUp}
         custom={0}
       >
-        <h2 className="text-[56px] sm:text-[72px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em]">
+        <h2 className="text-[46px] sm:text-[64px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em] px-4">
           Think
           <br />
           <span className="text-[#3B79BD]">Franchisify</span>
         </h2>
       </motion.div>
 
-      {/* Floating Feature Cards */}
+      {/* Mobile-only: 2x2 grid of feature cards */}
+      <motion.div
+        className="grid grid-cols-2 gap-3 px-5 mt-10 w-full max-w-sm md:hidden z-10"
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+      >
+        {mobileCards.map((card, i) => (
+          <motion.div
+            key={card.title}
+            className="bg-white/8 border border-white/10 rounded-[20px] p-4 backdrop-blur-sm"
+            variants={fadeUp}
+            custom={i * 0.12 + 0.2}
+          >
+            <div className="w-8 h-8 rounded-xl bg-[#3B79BD]/15 flex items-center justify-center text-[#3B79BD] mb-3">
+              {card.icon}
+            </div>
+            <p className="text-[22px] font-black text-white leading-none mb-1">{card.value}</p>
+            <p className="text-[11px] font-bold text-white/60 uppercase tracking-wide leading-tight">{card.title}</p>
+            <p className="text-[10px] text-white/30 mt-1 font-medium">{card.sub}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {/* Desktop floating Feature Cards */}
       <FeatureFloatCard
         icon={<Building2 className="w-4 h-4" />}
         title="Franchise Models"
@@ -695,7 +751,7 @@ const MissionSection = () => {
               To democratize business ownership by making franchising accessible,
               transparent, and profitable for all.
             </motion.h3>
-            <motion.p
+            {/* <motion.p
               className="text-white/40 text-[13px] md:text-[15px] leading-relaxed font-medium"
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
@@ -705,7 +761,7 @@ const MissionSection = () => {
               We are committed to meticulous market research, data-driven strategy
               development, and personalized consulting that creates a thriving
               franchise ecosystem across India.
-            </motion.p>
+            </motion.p> */}
           </div>
         </div>
       </motion.div>
@@ -764,7 +820,7 @@ const FeaturesGridSection = () => {
   return (
     <section
       ref={ref}
-      className="snap-section bg-white flex flex-col items-center justify-center relative overflow-hidden px-6 md:px-12 lg:px-16 py-16"
+      className="snap-section bg-white flex flex-col items-center justify-center relative overflow-hidden px-4 sm:px-6 md:px-12 lg:px-16 py-10 md:py-16"
     >
       {/* Subtle background glows */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[120px] rounded-full pointer-events-none" />
@@ -773,7 +829,7 @@ const FeaturesGridSection = () => {
       <div className="relative z-10 w-full max-w-[1200px]">
         {/* Header */}
         <motion.div
-          className="text-center mb-10"
+          className="text-center mb-6 md:mb-10"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}
@@ -787,20 +843,20 @@ const FeaturesGridSection = () => {
           >
             Services We Offer
           </motion.p>
-          <h2 className="text-[36px] sm:text-[46px] md:text-[56px] font-bold leading-[0.9] tracking-[-0.03em] text-black">
+          <h2 className="text-[28px] sm:text-[38px] md:text-[56px] font-bold leading-[0.9] tracking-[-0.03em] text-black">
             Comprehensive <span className="text-[#3B79BD]">Franchise</span> Solutions
           </h2>
-          <p className="text-gray-400 text-[15px] md:text-[17px] font-medium mt-3 max-w-[520px] mx-auto leading-relaxed">
+          <p className="text-gray-400 text-[13px] md:text-[17px] font-medium mt-3 max-w-[520px] mx-auto leading-relaxed">
             Everything you need to build, launch, and scale a successful franchise — under one roof.
           </p>
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {services.map((s, i) => (
             <motion.div
               key={s.title}
-              className="group relative rounded-[24px] p-6 bg-white border border-gray-100 hover:border-gray-200 overflow-hidden transition-all duration-500 shadow-[0_2px_16px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)]"
+              className="group relative rounded-[20px] md:rounded-[24px] p-4 md:p-6 bg-white border border-gray-100 hover:border-gray-200 overflow-hidden transition-all duration-500 shadow-[0_2px_16px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)]"
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
               variants={fadeUp}
@@ -814,15 +870,15 @@ const FeaturesGridSection = () => {
               />
 
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3"
+                className="w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center mb-3 md:mb-4 transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3"
                 style={{ backgroundColor: s.bg, color: s.accent }}
               >
                 {s.icon}
               </div>
-              <h3 className="text-[15px] md:text-[17px] font-bold leading-[1.2] tracking-[-0.01em] text-gray-900 mb-2">
+              <h3 className="text-[13px] md:text-[17px] font-bold leading-[1.2] tracking-[-0.01em] text-gray-900 mb-1 md:mb-2">
                 {s.title}
               </h3>
-              <p className="text-gray-400 text-[12px] md:text-[13px] font-medium leading-relaxed">
+              <p className="text-gray-400 text-[11px] md:text-[13px] font-medium leading-relaxed">
                 {s.description}
               </p>
 
@@ -875,29 +931,67 @@ const ContactUsSection = () => {
   return (
     <section
       ref={ref}
-      className="snap-section bg-white flex items-center justify-center relative overflow-hidden py-20"
+      className="snap-section bg-white flex items-center justify-center relative overflow-hidden py-10 md:py-20"
     >
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1a1a2e]/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[100px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-[1200px] px-6 md:px-12 lg:px-16">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left Side - Info */}
+      <div className="relative z-10 w-full max-w-[1200px] px-4 sm:px-6 md:px-12 lg:px-16">
+
+        {/* Mobile header — shown only on small screens, above the form */}
+        <div className="lg:hidden mb-7">
+          <motion.p
+            className="text-[11px] font-black text-[#1a1a2e] uppercase tracking-[0.35em] mb-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.5, ease }}
+          >
+            Enquire Now
+          </motion.p>
+          <motion.h2
+            className="text-[36px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.6, ease, delay: 0.08 }}
+          >
+            Contact <span className="text-[#3B79BD]">Us</span>
+          </motion.h2>
+          {/* Mobile quick contact bar */}
           <motion.div
+            className="flex gap-3 flex-wrap"
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.5, ease, delay: 0.15 }}
+          >
+            <a href="tel:+919035854093" className="flex items-center gap-2 px-4 py-2.5 bg-[#1a1a2e]/5 rounded-full text-[12px] font-bold text-gray-800">
+              <Zap className="w-3.5 h-3.5 text-[#3B79BD]" />
+              +91 90358 54093
+            </a>
+            <a href="mailto:info@franchisify.in" className="flex items-center gap-2 px-4 py-2.5 bg-[#1a1a2e]/5 rounded-full text-[12px] font-bold text-gray-800">
+              <Globe className="w-3.5 h-3.5 text-[#3B79BD]" />
+              info@franchisify.in
+            </a>
+          </motion.div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+          {/* Left Side - Info (desktop only) */}
+          <motion.div
+            className="hidden lg:block"
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
             variants={fadeUp}
             custom={0}
           >
             <motion.p
-              className="text-[11px] md:text-[13px] font-black text-[#1a1a2e] uppercase tracking-[0.35em] mb-5"
+              className="text-[13px] font-black text-[#1a1a2e] uppercase tracking-[0.35em] mb-5"
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.6, ease, delay: 0.1 }}
             >
               Enquire Now
             </motion.p>
-            <h2 className="text-[42px] sm:text-[56px] md:text-[64px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-10">
+            <h2 className="text-[64px] font-bold text-black leading-[0.95] tracking-[-0.03em] mb-10">
               Contact <span className="text-[#1a1a2e]">Us</span>
             </h2>
 
@@ -908,13 +1002,15 @@ const ContactUsSection = () => {
               <div>
                 <p className="text-gray-900 font-bold text-lg mb-2">Our Office</p>
                 <p className="text-gray-500 leading-relaxed font-medium">
-                  Startup Park, Sidharata Colony, Santhosapuram, Koramangala 2nd Block, Koramangala, Bengaluru, Karnataka 560068
+                  Startup Park, Opp.Madiwala Police Station,
+                  Hosur Road, Madiwala,
+                  Bengaluru, Karnataka
                 </p>
                 <p className="text-gray-400 text-sm mt-2 font-medium">📞 +91 9035854093 &nbsp;|&nbsp; ✉ info@franchisify.in</p>
               </div>
             </div>
 
-            <div className="mt-12 p-8 bg-gray-50 rounded-[32px] border border-gray-100 hidden lg:block">
+            <div className="mt-12 p-8 bg-gray-50 rounded-[32px] border border-gray-100">
               <p className="text-gray-400 text-sm font-medium mb-4 uppercase tracking-widest">Let&apos;s Start Your Franchise Journey</p>
               <h3 className="text-2xl font-bold text-black mb-2">Ready to expand?</h3>
               <p className="text-gray-500 mb-6 font-medium">Ready to transform your business? Get in touch with our experts — Mon–Fri, 9am–6pm.</p>
@@ -934,62 +1030,62 @@ const ContactUsSection = () => {
 
           {/* Right Side - Form */}
           <motion.div
-            className="bg-white p-8 md:p-10 rounded-[40px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-gray-50"
+            className="bg-white p-5 sm:p-8 md:p-10 rounded-[28px] md:rounded-[40px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-gray-50"
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
             variants={scaleIn}
             custom={1}
           >
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="grid grid-cols-1 sm:grid-cols-2 gap-5" onSubmit={(e) => e.preventDefault()}>
               <div className="space-y-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Name</label>
-                <input 
-                  type="text" 
-                  placeholder="Your Name" 
-                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px]"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Email</label>
-                <input 
-                  type="email" 
-                  placeholder="your@email.com" 
-                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px]"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Mobile</label>
-                <input 
-                  type="tel" 
-                  placeholder="+91 00000 00000" 
-                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium"
+                <input
+                  type="tel"
+                  placeholder="+91 00000 00000"
+                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px]"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Select State</label>
-                <select className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium appearance-none">
+                <select className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px] appearance-none">
                   <option value="">Select State</option>
                   {states.map(state => <option key={state} value={state}>{state}</option>)}
                 </select>
               </div>
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2 sm:col-span-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Select Investment Range</label>
-                <select className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium appearance-none">
+                <select className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px] appearance-none">
                   <option value="">Select Range</option>
                   {investmentRanges.map(range => <option key={range} value={range}>{range}</option>)}
                 </select>
               </div>
-              <div className="space-y-2 md:col-span-2">
+              <div className="space-y-2 sm:col-span-2">
                 <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider ml-1">Query (Optional)</label>
-                <textarea 
-                  rows={4} 
-                  placeholder="Tell us about your requirements..." 
-                  className="w-full px-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium resize-none"
+                <textarea
+                  rows={3}
+                  placeholder="Tell us about your requirements..."
+                  className="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1a1a2e]/10 focus:border-[#1a1a2e] transition-all text-gray-900 font-medium text-[14px] resize-none"
                 />
               </div>
-              <div className="md:col-span-2 mt-2">
+              <div className="sm:col-span-2 mt-1">
                 <motion.button
-                  className="w-full py-5 bg-[#1a1a2e] text-white rounded-2xl font-bold text-lg shadow-[0_20px_40px_-12px_rgba(26,26,46,0.2)] hover:shadow-[0_24px_48px_-12px_rgba(26,26,46,0.3)] transition-all flex items-center justify-center gap-3"
+                  className="w-full py-4 bg-[#1a1a2e] text-white rounded-2xl font-bold text-[15px] shadow-[0_20px_40px_-12px_rgba(26,26,46,0.2)] hover:shadow-[0_24px_48px_-12px_rgba(26,26,46,0.3)] transition-all flex items-center justify-center gap-3"
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -1024,7 +1120,7 @@ const FooterSection = () => {
       href: "https://instagram.com/franchisify.in",
       icon: (
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
         </svg>
       ),
     },
@@ -1033,7 +1129,7 @@ const FooterSection = () => {
       href: "https://facebook.com/franchisify.in",
       icon: (
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
         </svg>
       ),
     },
@@ -1042,7 +1138,7 @@ const FooterSection = () => {
       href: "https://linkedin.com/company/franchisify",
       icon: (
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
         </svg>
       ),
     },
@@ -1051,7 +1147,7 @@ const FooterSection = () => {
       href: "https://youtube.com/@franchisify",
       icon: (
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
         </svg>
       ),
     },
@@ -1060,7 +1156,7 @@ const FooterSection = () => {
       href: "https://x.com/franchisify",
       icon: (
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.626L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.626L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       ),
     },
@@ -1069,7 +1165,7 @@ const FooterSection = () => {
   return (
     <section
       ref={ref}
-      className="bg-[#0d0d1a] dark-section flex flex-col justify-between relative overflow-hidden px-6 md:px-12 lg:px-20 pt-14 pb-8"
+      className="bg-[#0d0d1a] dark-section flex flex-col justify-between relative overflow-hidden px-5 md:px-12 lg:px-20 pt-10 md:pt-14 pb-6 md:pb-8"
       style={{ minHeight: "50vh", scrollSnapAlign: "start", scrollSnapStop: "always", flexShrink: 0, width: "100%" }}
     >
       {/* Ambient glows */}
@@ -1082,7 +1178,7 @@ const FooterSection = () => {
       <div className="relative z-10 max-w-[1200px] mx-auto w-full">
         {/* Main footer grid */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-14"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}

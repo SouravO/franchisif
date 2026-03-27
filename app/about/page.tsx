@@ -150,12 +150,18 @@ const AboutPage = () => {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Mobile nav links */}
+        <div className="flex lg:hidden items-center gap-4 text-[11px] font-bold text-gray-400">
+          <Link href="/" className="hover:text-white transition-colors uppercase tracking-widest">Home</Link>
+          <Link href="/#contact" className="px-4 py-2 bg-white/10 text-white rounded-full text-[11px] font-bold border border-white/20">Contact</Link>
+        </div>
       </motion.nav>
 
       {/* Main Content */}
-      <div className="relative w-full max-w-6xl mx-auto px-6 py-20 flex flex-col items-center z-10">
+      <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-20 flex flex-col items-center z-10">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-16"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -167,7 +173,7 @@ const AboutPage = () => {
             About Us
           </motion.p>
           <motion.h1
-            className="text-[60px] md:text-[80px] font-bold leading-[0.9] tracking-[-0.03em] text-white mb-8"
+            className="text-[36px] sm:text-[52px] md:text-[80px] font-bold leading-[0.9] tracking-[-0.03em] text-white mb-5 md:mb-8"
             variants={textRevealVariants}
           >
             About <br />
@@ -176,7 +182,7 @@ const AboutPage = () => {
             </span>
           </motion.h1>
           <motion.p
-            className="text-gray-400 text-[18px] md:text-[20px] font-medium max-w-[700px] leading-relaxed mx-auto"
+            className="text-gray-400 text-[14px] sm:text-[16px] md:text-[20px] font-medium max-w-[700px] leading-relaxed mx-auto"
             variants={textRevealVariants}
           >
             Your trusted partner in franchise development and business growth.
@@ -188,7 +194,7 @@ const AboutPage = () => {
         {/* Feature Cards */}
         <Reveal width="100%" y={60}>
           <motion.div
-            className="grid md:grid-cols-3 gap-8 w-full mb-20"
+            className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 w-full mb-12 md:mb-20"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"

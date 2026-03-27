@@ -147,7 +147,7 @@ export default function WhyChooseFranchisify() {
       <div className="relative z-10 w-full px-6 md:px-12 lg:px-16">
         {/* Headline */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-16"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}
@@ -171,9 +171,9 @@ export default function WhyChooseFranchisify() {
         </motion.div>
 
         {/* Horizontal scrolling cards */}
-        <div className="overflow-hidden w-full">
+        <div className="overflow-x-auto w-full -mx-6 px-6 pb-4 scroll-smooth" style={{ scrollbarWidth: "none" }}>
           <motion.div
-            className="flex gap-5"
+            className="flex gap-4 md:gap-5 w-max"
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
           >
@@ -188,8 +188,15 @@ export default function WhyChooseFranchisify() {
             ))}
 
             {/* End spacer */}
-            <div className="flex-shrink-0 w-4" />
+            <div className="flex-shrink-0 w-2" />
           </motion.div>
+        </div>
+
+        {/* Mobile scroll hint */}
+        <div className="flex justify-center mt-4 gap-1.5 md:hidden">
+          {features.map((_, i) => (
+            <div key={i} className={`w-1.5 h-1.5 rounded-full ${i === 0 ? "bg-[#3B79BD]" : "bg-white/20"}`} />
+          ))}
         </div>
       </div>
     </section>
