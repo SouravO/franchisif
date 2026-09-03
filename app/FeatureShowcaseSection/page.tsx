@@ -1,207 +1,274 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { motion, useInView, UseInViewOptions } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   Building2,
-  MapPin,
-  TrendingUp,
   Users,
-  Shield,
-  Zap,
   BarChart3,
   Globe,
-  ArrowRight,
 } from "lucide-react";
-const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease, delay: i * 0.12 },
-  }),
-};
+/* ─────────────────────── Corner Jump Animation Variants ─────────────────────── */
 
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.85 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.8, ease, delay: i * 0.15 },
-  }),
-};
-
-function useSection(
-  opts: { once?: boolean; margin?: UseInViewOptions["margin"] } = {
-    once: true,
-    margin: "-15%",
+// Using vw/vh ensures the cards always fly from off-screen regardless of device size
+const cornerVariants = {
+  hidden: (corner: "tl" | "tr" | "bl" | "br") => {
+    switch (corner) {
+      case "tl":
+        return { opacity: 0, x: "-40vw", y: "-40vh", scale: 0.4, rotate: -15 };
+      case "tr":
+        return { opacity: 0, x: "40vw", y: "-40vh", scale: 0.4, rotate: 15 };
+      case "bl":
+        return { opacity: 0, x: "-40vw", y: "40vh", scale: 0.4, rotate: -15 };
+      case "br":
+        return { opacity: 0, x: "40vw", y: "40vh", scale: 0.4, rotate: 15 };
+      default:
+        return { opacity: 0 };
+    }
   },
-) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, {
-    once: opts.once,
-    margin: opts.margin,
-  });
-  return { ref, inView };
-}
+  visible: (custom: { delay: number }) => ({
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      type: "spring" as const,
+      stiffness: 65,
+      damping: 14,
+      mass: 1,
+      delay: custom.delay,
+    },
+  }),
+};
 
+/* ─────────────────────── Feature Card Component ─────────────────────── */
 
-
-interface FeatureFloatCardProps {
+interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
-  value?: string;
-  sub?: string;
-  dark?: boolean;
-  className?: string;
-  delay?: number;
+  value: string;
+  sub: string;
+  corner: "tl" | "tr" | "bl" | "br";
+  delay: number;
   inView: boolean;
+  theme?: "light" | "dark";
 }
 
-const FeatureFloatCard = ({
+const FeatureCard = ({
   icon,
   title,
   value,
   sub,
-  dark = true,
-  className = "",
-  delay = 0,
+  corner,
+  delay,
   inView,
-}: FeatureFloatCardProps) => (
-  <motion.div
-    className={`hidden md:block absolute w-[160px] lg:w-[190px] p-4 lg:p-5 rounded-[22px] z-20 cursor-default select-none
-      ${dark
-        ? "bg-white text-gray-900 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.15)]"
-        : "bg-[#2d2d44] text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.4)]"
-      } ${className}`}
-    initial="hidden"
-    animate={inView ? "visible" : "hidden"}
-    variants={scaleIn}
-    custom={delay}
-  >
-    <div
-      className={`w-9 h-9 rounded-xl flex items-center justify-center mb-3
-        ${dark ? "bg-[#3B79BD]/10 text-[#3B79BD]" : "bg-[#7355A4]/20 text-[#7355A4]"}`}
+  theme = "light",
+}: FeatureCardProps) => {
+  const isLight = theme === "light";
+
+  return (
+    <motion.div
+      custom={{ delay }}
+      variants={cornerVariants}
+      initial="hidden"
+      animate={inView ? "visible" : "hidden"}
+      className="relative w-full max-w-[160px] sm:max-w-[220px] lg:max-w-[280px]"
     >
-      {icon}
-    </div>
-    <p className="text-[13px] font-bold mb-1">{title}</p>
-    {value && <p className="text-[22px] font-black tracking-tight">{value}</p>}
-    {sub && (
-      <p
-        className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-400" : "text-gray-500"}`}
+      {/* Continuous Subtle Float Idle Animation */}
+      <motion.div
+        animate={
+          inView
+            ? { y: [0, -6, 0] }
+            : {}
+        }
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: delay + 0.8,
+        }}
+        whileHover={{ scale: 1.04, y: -8, transition: { duration: 0.2 } }}
+        className={`relative p-4 sm:p-5 lg:p-7 rounded-[20px] lg:rounded-[28px] select-none cursor-default backdrop-blur-2xl border transition-all duration-300 shadow-xl lg:shadow-2xl ${
+          isLight
+            ? "bg-white/95 text-gray-900 border-white/40 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.25)] lg:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)]"
+            : "bg-[#1f1f33]/90 text-white border-white/10 shadow-[0_15px_40px_-10px_rgba(0,0,0,0.5)] lg:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)]"
+        }`}
       >
-        {sub}
-      </p>
-    )}
-  </motion.div>
-);
+        {/* Subtle glowing accent line on top edge */}
+        <div
+          className={`absolute top-0 left-4 right-4 lg:left-8 lg:right-8 h-[2px] rounded-full ${
+            isLight
+              ? "bg-gradient-to-r from-transparent via-[#3B79BD]/50 to-transparent"
+              : "bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"
+          }`}
+        />
+
+        {/* Responsive Icon with radial glow */}
+        <div className="relative mb-3 lg:mb-5">
+          <div
+            className={`w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl flex items-center justify-center relative z-10 ${
+              isLight
+                ? "bg-[#3B79BD]/10 text-[#3B79BD]"
+                : "bg-indigo-500/15 text-indigo-400"
+            }`}
+          >
+            {icon}
+          </div>
+          <div
+            className={`absolute inset-0 blur-md lg:blur-lg rounded-full opacity-60 ${
+              isLight ? "bg-[#3B79BD]/20" : "bg-indigo-500/20"
+            }`}
+          />
+        </div>
+
+        {/* Content */}
+        <p
+          className={`text-[9px] sm:text-[10px] lg:text-[12px] font-bold uppercase tracking-wider mb-0.5 lg:mb-1 ${
+            isLight ? "text-gray-400" : "text-gray-400"
+          }`}
+        >
+          {title}
+        </p>
+        <p className="text-[22px] sm:text-[28px] lg:text-[34px] font-black tracking-tight leading-none mb-1 lg:mb-2">
+          {value}
+        </p>
+        <p
+          className={`text-[8px] sm:text-[9px] lg:text-[11px] font-medium whitespace-nowrap overflow-hidden text-ellipsis ${
+            isLight ? "text-gray-500" : "text-gray-400"
+          }`}
+        >
+          {sub}
+        </p>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+/* ─────────────────────── Main Section ─────────────────────── */
 
 const FeatureShowcaseSection = () => {
-  const { ref, inView } = useSection();
-
-  const mobileCards = [
-    { icon: <Building2 className="w-4 h-4" />, title: "Franchise Models", value: "40+", sub: "Brands across India" },
-    { icon: <BarChart3 className="w-4 h-4" />, title: "Lead Generation", value: "100%", sub: "Conversion focused" },
-    { icon: <Globe className="w-4 h-4" />, title: "Legal Compliance", value: "End-to-End", sub: "Docs & agreements" },
-    { icon: <Users className="w-4 h-4" />, title: "Industries", value: "10+", sub: "Diverse categories" },
-  ];
+  const sectionRef = useRef<HTMLDivElement>(null);
+  
+  // Triggers when 25% of section enters viewport (more forgiving for mobile heights)
+  const inView = useInView(sectionRef, {
+    once: false,
+    amount: 0.25,
+  });
 
   return (
     <section
-      ref={ref}
-      className="snap-section bg-[#1a1a2e] dark-section flex flex-col items-center justify-center relative"
+      ref={sectionRef}
+      className="snap-section relative min-h-[100svh] bg-[#0c0c14] flex flex-col items-center justify-center overflow-hidden py-12 lg:py-16 px-4 sm:px-10 snap-start snap-always"
+      style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* Concentric circles */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-        <div className="w-[300px] h-[300px] md:w-[380px] md:h-[380px] border border-white/5 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-        <div className="w-[480px] h-[480px] md:w-[600px] md:h-[600px] border border-white/[0.03] rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      {/* ── Background Aesthetics ── */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        {/* Subtle technical dot grid */}
+        <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] lg:[background-size:32px_32px]" />
+
+        {/* Ambient Corner Glows */}
+        <div className="absolute top-[-10%] left-[-10%] w-[300px] lg:w-[450px] h-[300px] lg:h-[450px] bg-[#3B79BD]/10 blur-[100px] lg:blur-[140px] rounded-full" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[300px] lg:w-[450px] h-[300px] lg:h-[450px] bg-indigo-600/10 blur-[100px] lg:blur-[140px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] lg:w-[700px] h-[400px] lg:h-[700px] bg-[#3B79BD]/8 blur-[100px] lg:blur-[160px] rounded-full" />
+
+        {/* Radar Rings */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[500px] md:w-[700px] h-[280px] sm:h-[500px] md:h-[700px] border border-white/[0.04] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[750px] md:w-[1000px] h-[400px] sm:h-[750px] md:h-[1000px] border border-white/[0.02] border-dashed rounded-full" />
       </div>
 
-      {/* Center text */}
-      <motion.div
-        className="text-center z-10"
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-        variants={fadeUp}
-        custom={0}
-      >
-        <h2 className="text-[46px] sm:text-[64px] md:text-[96px] font-bold text-white leading-[0.9] tracking-[-0.04em] px-4">
-          Think
-          <br />
-          <span className="text-[#3B79BD]">Franchisify</span>
-        </h2>
-      </motion.div>
+      {/* ── Responsive Grid Container ── */}
+      {/* 
+        Mobile: 2 Columns, 3 Rows (Top cards, Center Text, Bottom Cards)
+        Desktop: 3 Columns, 2 Rows 
+      */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-y-8 gap-x-3 sm:gap-6 md:gap-4 items-center justify-between h-full min-h-[500px] lg:min-h-[650px]">
+        
+        {/* Top-Left Card */}
+        <div className="w-full flex justify-start items-end md:items-center col-span-1 md:col-start-1 md:row-start-1">
+          <FeatureCard
+            corner="tl"
+            theme="light"
+            icon={<Building2 className="w-4 h-4 lg:w-6 lg:h-6" />}
+            title="Franchise Models"
+            value="40+"
+            sub="Brands across India"
+            delay={0.1}
+            inView={inView}
+          />
+        </div>
 
-      {/* Mobile-only: 2x2 grid of feature cards */}
-      <motion.div
-        className="grid grid-cols-2 gap-3 px-5 mt-10 w-full max-w-sm md:hidden z-10"
-        initial="hidden"
-        animate={inView ? "visible" : "hidden"}
-      >
-        {mobileCards.map((card, i) => (
+        {/* Top-Right Card */}
+        <div className="w-full flex justify-end items-end md:items-center col-span-1 md:col-start-3 md:row-start-1">
+          <FeatureCard
+            corner="tr"
+            theme="light"
+            icon={<BarChart3 className="w-4 h-4 lg:w-6 lg:h-6" />}
+            title="Lead Generation"
+            value="100%"
+            sub="Conversion focused"
+            delay={0.2}
+            inView={inView}
+          />
+        </div>
+
+        {/* Central Title */}
+        <div className="w-full col-span-2 md:col-span-1 md:col-start-2 md:row-start-1 md:row-span-2 flex flex-col items-center justify-center text-center order-none z-20">
           <motion.div
-            key={card.title}
-            className="bg-white/8 border border-white/10 rounded-[20px] p-4 backdrop-blur-sm"
-            variants={fadeUp}
-            custom={i * 0.12 + 0.2}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={
+              inView
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 0.85 }
+            }
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+            className="relative"
           >
-            <div className="w-8 h-8 rounded-xl bg-[#3B79BD]/15 flex items-center justify-center text-[#3B79BD] mb-3">
-              {card.icon}
-            </div>
-            <p className="text-[22px] font-black text-white leading-none mb-1">{card.value}</p>
-            <p className="text-[11px] font-bold text-white/60 uppercase tracking-wide leading-tight">{card.title}</p>
-            <p className="text-[10px] text-white/30 mt-1 font-medium">{card.sub}</p>
-          </motion.div>
-        ))}
-      </motion.div>
+            {/* Soft text halo */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-[#3B79BD]/20 blur-[50px] lg:blur-[70px] rounded-full pointer-events-none" />
 
-      {/* Desktop floating Feature Cards */}
-      <FeatureFloatCard
-        icon={<Building2 className="w-4 h-4" />}
-        title="Franchise Models"
-        value="40+"
-        sub="Brands across India"
-        dark
-        className="top-[14%] left-[8%] md:left-[14%]"
-        delay={1}
-        inView={inView}
-      />
-      <FeatureFloatCard
-        icon={<BarChart3 className="w-4 h-4" />}
-        title="Lead Generation"
-        value="100%"
-        sub="Conversion focused"
-        dark
-        className="top-[12%] right-[8%] md:right-[14%]"
-        delay={2}
-        inView={inView}
-      />
-      <FeatureFloatCard
-        icon={<Globe className="w-4 h-4" />}
-        title="Legal Compliance"
-        value="End-to-End"
-        sub="Docs & agreements"
-        dark={false}
-        className="bottom-[14%] left-[6%] md:left-[12%]"
-        delay={3}
-        inView={inView}
-      />
-      <FeatureFloatCard
-        icon={<Users className="w-4 h-4" />}
-        title="Industries Covered"
-        value="10+"
-        sub="Diverse categories"
-        dark={false}
-        className="bottom-[14%] right-[6%] md:right-[11%]"
-        delay={4}
-        inView={inView}
-      />
+            <h2 className="text-[40px] sm:text-[54px] lg:text-[104px] font-black leading-[0.95] lg:leading-[0.9] tracking-tight text-white">
+              Think
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B79BD] to-[#2563EB]">
+                Franchisify
+              </span>
+            </h2>
+          </motion.div>
+        </div>
+
+        {/* Bottom-Left Card */}
+        <div className="w-full flex justify-start items-start md:items-center col-span-1 md:col-start-1 md:row-start-2">
+          <FeatureCard
+            corner="bl"
+            theme="dark"
+            icon={<Globe className="w-4 h-4 lg:w-6 lg:h-6" />}
+            title="Legal Compliance"
+            value="End-to-End"
+            sub="Docs & agreements"
+            delay={0.3}
+            inView={inView}
+          />
+        </div>
+
+        {/* Bottom-Right Card */}
+        <div className="w-full flex justify-end items-start md:items-center col-span-1 md:col-start-3 md:row-start-2">
+          <FeatureCard
+            corner="br"
+            theme="dark"
+            icon={<Users className="w-4 h-4 lg:w-6 lg:h-6" />}
+            title="Industries Covered"
+            value="10+"
+            sub="Diverse categories"
+            delay={0.4}
+            inView={inView}
+          />
+        </div>
+
+      </div>
     </section>
   );
 };
+
 export default FeatureShowcaseSection;

@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Globe,
@@ -73,7 +71,7 @@ const AboutPage = () => {
 
   return (
     <section
-      className="min-h-screen bg-[#0a0a0a] relative overflow-hidden"
+      className="min-h-screen bg-[#0a0a0a] relative overflow-hidden pt-24 md:pt-28"
       style={{ fontFamily: "'Acumin Variable Concept', Inter, sans-serif" }}
     >
       {/* Radial Glow Backgrounds */}
@@ -110,53 +108,6 @@ const AboutPage = () => {
           backgroundSize: "60px 60px",
         }}
       />
-
-      {/* Navigation Bar */}
-      <motion.nav
-        className="w-full flex justify-between items-center px-6 md:px-20 py-8 md:py-12 z-50 relative"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-      >
-        <Link href="/" className="flex items-center gap-2 cursor-pointer group">
-          <motion.span
-            className="text-3xl font-bold tracking-tighter"
-            whileHover={{ scale: 1.02 }}
-          >
-            <Image src="/logo.png" alt="Franchisify Logo" width={70} height={70} />
-          </motion.span>
-        </Link>
-
-        <motion.div
-          className="hidden lg:flex items-center gap-14 text-[14px] font-bold text-gray-500"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-        >
-          {["Home", "About", "ContactUs"].map((item, index) => (
-            <motion.div
-              key={item}
-              whileHover={{ y: -2, color: "#fff" }}
-              transition={{ duration: 0.2 }}
-            >
-              <Link
-                href={index === 0 ? "/" : index === 1 ? "/about" : "#"}
-                className={`uppercase tracking-widest transition-colors ${
-                  index === 1 ? "text-white" : "hover:text-white"
-                }`}
-              >
-                {item}
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Mobile nav links */}
-        <div className="flex lg:hidden items-center gap-4 text-[11px] font-bold text-gray-400">
-          <Link href="/" className="hover:text-white transition-colors uppercase tracking-widest">Home</Link>
-          <Link href="/#contact" className="px-4 py-2 bg-white/10 text-white rounded-full text-[11px] font-bold border border-white/20">Contact</Link>
-        </div>
-      </motion.nav>
 
       {/* Main Content */}
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-20 flex flex-col items-center z-10">

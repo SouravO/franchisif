@@ -1,19 +1,13 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useInView, UseInViewOptions } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   Building2,
   MapPin,
   TrendingUp,
   Users,
-  Shield,
-  Zap,
-  BarChart3,
-  Globe,
-  ArrowRight,
 } from "lucide-react";
 
 /* ─────────────────────── Animation Helpers ─────────────────────── */
@@ -29,31 +23,7 @@ const fadeUp = {
   }),
 };
 
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.85 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.8, ease, delay: i * 0.15 },
-  }),
-};
-
-/* helper hook: returns ref + isInView */
-function useSection(
-  opts: { once?: boolean; margin?: UseInViewOptions["margin"] } = {
-    once: true,
-    margin: "-15%",
-  },
-) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, {
-    once: opts.once,
-    margin: opts.margin,
-  });
-  return { ref, inView };
-}
-
-/* ─────────────── Floating Info Card (reused across sections) ──── */
+/* ─────────────── Dynamic Fly-In Info Card ──── */
 
 interface InfoCardProps {
   icon: React.ReactNode;
@@ -63,6 +33,10 @@ interface InfoCardProps {
   dark?: boolean;
   className?: string;
   delay?: number;
+  entryX: number;     // Offscreen starting pixel position X
+  entryY: number;     // Offscreen starting pixel position Y
+  baseRotate: number; // Resting angle once docked
+  isVisible: boolean; // Triggered by parent section
 }
 
 const InfoCard = ({
@@ -73,47 +47,123 @@ const InfoCard = ({
   dark = false,
   className = "",
   delay = 0,
+  entryX,
+  entryY,
+  baseRotate,
+  isVisible,
 }: InfoCardProps) => (
   <motion.div
     className={`hidden lg:block absolute w-[180px] xl:w-[200px] p-4 xl:p-5 rounded-[24px] z-20 cursor-default select-none
-      ${dark
-        ? "bg-[#2d2d44] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.35)] text-white"
-        : "bg-white border border-gray-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] text-gray-900"
+      ${
+        dark
+          ? "bg-[#2d2d44] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.35)] text-white"
+          : "bg-white border border-gray-100 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.08)] text-gray-900"
       } ${className}`}
-    initial={{ opacity: 0, y: 40 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.7, ease, delay: delay + 0.4 }}
+    initial={{
+      opacity: 0,
+      x: entryX,
+      y: entryY,
+      scale: 0.4,
+      rotate: baseRotate * 3,
+    }}
+    animate={
+      isVisible
+        ? {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotate: baseRotate,
+          }
+        : {
+            opacity: 0,
+            x: entryX,
+            y: entryY,
+            scale: 0.4,
+            rotate: baseRotate * 3,
+          }
+    }
+    transition={{
+      type: "spring",
+      stiffness: 70,
+      damping: 14,
+      mass: 0.8,
+      delay: delay,
+    }}
     whileHover={{
-      scale: 1.06,
-      y: -6,
-      transition: { duration: 0.5, ease },
+      scale: 1.08,
+      rotate: 0,
+      zIndex: 40,
+      transition: { type: "spring", stiffness: 300, damping: 20 },
     }}
   >
-    <div className="flex items-center gap-2.5 mb-3">
-      <div
-        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs
-          ${dark ? "bg-[#3B79BD]/20 text-[#3B79BD]" : "bg-[#3B79BD]/10 text-[#3B79BD]"}`}
-      >
-        {icon}
-      </div>
-      <p
-        className={`text-[10px] uppercase font-bold tracking-wider ${dark ? "text-gray-400" : "text-gray-400"
+    <motion.div
+      animate={
+        isVisible
+          ? { y: [0, -8, 0], rotate: [0, 1, 0, -1, 0] }
+          : { y: 0, rotate: 0 }
+      }
+      transition={{
+        duration: 5,
+        repeat: isVisible ? Infinity : 0,
+        ease: "easeInOut",
+        delay: delay + 1,
+      }}
+    >
+      <div className="flex items-center gap-2.5 mb-3">
+        <div
+          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs
+            ${dark ? "bg-[#3B79BD]/20 text-[#3B79BD]" : "bg-[#3B79BD]/10 text-[#3B79BD]"}`}
+        >
+          {icon}
+        </div>
+        <p
+          className={`text-[10px] uppercase font-bold tracking-wider ${
+            dark ? "text-gray-400" : "text-gray-400"
           }`}
-      >
-        {label}
-      </p>
-    </div>
-    <p className="text-[20px] font-black tracking-tight">{value}</p>
-    {sub && (
-      <p
-        className={`text-[10px] mt-1 font-semibold ${dark ? "text-gray-500" : "text-gray-300"}`}
-      >
-        {sub}
-      </p>
-    )}
+        >
+          {label}
+        </p>
+      </div>
+      <p className="text-[20px] font-black tracking-tight">{value}</p>
+      {sub && (
+        <p
+          className={`text-[10px] mt-1 font-semibold ${
+            dark ? "text-gray-500" : "text-gray-300"
+          }`}
+        >
+          {sub}
+        </p>
+      )}
+    </motion.div>
   </motion.div>
 );
+
 const HeroSection = () => {
+  /* Parent Section Viewport Detector */
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const [introComplete, setIntroComplete] = useState(false);
+
+  useEffect(() => {
+    const introEventName = "franchisify-intro-complete";
+
+    const readIntroState = () => {
+      setIntroComplete(
+        window.sessionStorage.getItem("franchisify-intro-complete") === "true"
+      );
+    };
+
+    readIntroState();
+    window.addEventListener(introEventName, readIntroState);
+
+    return () => {
+      window.removeEventListener(introEventName, readIntroState);
+    };
+  }, []);
+
+  const canAnimateCards = introComplete && isInView;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -124,61 +174,19 @@ const HeroSection = () => {
 
   return (
     <section
-      className="snap-section bg-white flex flex-col"
+      ref={sectionRef}
+      className="snap-section bg-white flex flex-col min-h-screen relative overflow-hidden"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* Nav */}
-      <motion.nav
-        className="w-full flex justify-between items-center px-5 md:px-20 py-5 md:py-7 z-50 relative"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.1 }}
-      >
-        <motion.div
-          className="flex items-center gap-2 cursor-pointer"
-          whileHover={{ scale: 1.02 }}
-        >
-          <Image src="/logo.png" alt="Franchisify Logo" width={56} height={56} className="md:w-[70px] md:h-[70px]" />
-        </motion.div>
-
-        {/* Desktop nav */}
-        <motion.div
-          className="hidden lg:flex items-center gap-14 text-[13px] font-bold text-gray-400"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          {["Home", "About", "Contact Us"].map((item, index) => (
-            <motion.div
-              key={item}
-              whileHover={{ y: -2, color: "#000" }}
-              transition={{ duration: 0.2 }}
-            >
-              <Link
-                href={index === 0 ? "/" : index === 1 ? "/about" : "#"}
-                className="hover:text-black transition-colors uppercase tracking-widest"
-              >
-                {item}
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Mobile nav links */}
-        <div className="flex lg:hidden items-center gap-5 text-[11px] font-bold text-gray-400">
-          <Link href="/about" className="hover:text-black transition-colors uppercase tracking-widest">About</Link>
-          <Link href="#contact" className="px-4 py-2 bg-black text-white rounded-full text-[11px] font-bold">Contact</Link>
-        </div>
-      </motion.nav>
-
-      {/* Hero Content */}
-      <div className="relative flex-1 flex flex-col items-center justify-center -mt-8">
+      {/* Hero Content Area */}
+      <div className="relative flex-1 flex flex-col items-center justify-center pt-24">
+        
         {/* Concentric Circles BG */}
         <motion.div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0"
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.2, ease, delay: 0.2 }}
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
+          transition={{ duration: 1.2, ease, delay: 0.1 }}
         >
           <motion.div
             className="w-[350px] h-[350px] md:w-[440px] md:h-[440px] border-2 border-[#3B79BD]/15 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -202,48 +210,72 @@ const HeroSection = () => {
           />
         </motion.div>
 
-        {/* Floating Info Cards */}
+        {/* ── Dynamic Corner Flying Cards (Desktop only) ── */}
+        
+        {/* Top-Left: Flies in from Top-Left corner */}
         <InfoCard
           icon={<Building2 className="w-4 h-4" />}
           label="Brands Served"
           value="40+"
           sub="Across India"
-          className="top-[6%] left-[10%] rotate-[-4deg]"
-          delay={0.1}
+          className="top-[18%] left-[8%] xl:left-[10%]"
+          entryX={-280}
+          entryY={-180}
+          baseRotate={-4}
+          delay={0.2}
+          isVisible={canAnimateCards}
         />
+
+        {/* Top-Right: Flies in from Top-Right corner */}
         <InfoCard
           icon={<TrendingUp className="w-4 h-4" />}
           label="Franchise Models"
           value="100+"
           sub="Successfully launched"
           dark
-          className="top-[8%] right-[10%] rotate-[3deg]"
-          delay={0.2}
+          className="top-[18%] right-[8%] xl:right-[10%]"
+          entryX={280}
+          entryY={-180}
+          baseRotate={3}
+          delay={0.35}
+          isVisible={canAnimateCards}
         />
+
+        {/* Bottom-Left: Flies in from Bottom-Left corner */}
         <InfoCard
           icon={<MapPin className="w-4 h-4" />}
           label="Cities"
           value="Pan India"
           sub="Nationwide coverage"
           dark
-          className="bottom-[16%] left-[8%] rotate-[2deg]"
-          delay={0.3}
+          className="bottom-[16%] left-[6%] xl:left-[8%]"
+          entryX={-280}
+          entryY={180}
+          baseRotate={2}
+          delay={0.5}
+          isVisible={canAnimateCards}
         />
+
+        {/* Bottom-Right: Flies in from Bottom-Right corner */}
         <InfoCard
           icon={<Users className="w-4 h-4" />}
           label="Categories"
           value="10+"
           sub="Industries covered"
-          className="bottom-[14%] right-[12%] rotate-[-3deg]"
-          delay={0.4}
+          className="bottom-[14%] right-[8%] xl:right-[12%]"
+          entryX={280}
+          entryY={180}
+          baseRotate={-3}
+          delay={0.65}
+          isVisible={canAnimateCards}
         />
 
-        {/* Main Text */}
+        {/* Main Center Typography */}
         <motion.div
           className="text-center z-10 flex flex-col items-center px-4"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          animate={isInView ? "visible" : "hidden"}
         >
           <motion.p
             className="text-[11px] md:text-[13px] font-black text-[#3B79BD] uppercase tracking-[0.35em] mb-5"
@@ -318,9 +350,9 @@ const HeroSection = () => {
 
         {/* Bottom Scroll Indicator */}
         <motion.div
-          className="absolute bottom-6 md:bottom-8 flex flex-col items-center gap-3 text-gray-300"
+          className="absolute bottom-6 md:bottom-8 flex flex-col items-center gap-3 text-gray-300 pointer-events-none"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 1.2, duration: 0.6 }}
         >
           <p className="text-[10px] font-bold uppercase tracking-[0.2em]">
@@ -336,6 +368,5 @@ const HeroSection = () => {
     </section>
   );
 };
-
 
 export default HeroSection;

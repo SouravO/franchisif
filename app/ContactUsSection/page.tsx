@@ -1,17 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { motion, useInView, UseInViewOptions } from "framer-motion";
 import {
-  Building2,
   MapPin,
-  TrendingUp,
   Users,
-  Shield,
   Zap,
-  BarChart3,
   Globe,
   ArrowRight,
 } from "lucide-react";
@@ -63,7 +57,7 @@ const ContactUsSection = () => {
   return (
     <section
       ref={ref}
-      className="snap-section bg-white flex items-center justify-center relative overflow-hidden py-10 md:py-20"
+      className="snap-section bg-white flex items-center justify-center relative overflow-hidden pt-28 pb-10 md:pt-32 md:pb-20"
     >
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1a1a2e]/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#7355A4]/5 blur-[100px] rounded-full pointer-events-none" />

@@ -5,13 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, UseInViewOptions } from "framer-motion";
 import {
-  Building2,
   MapPin,
-  TrendingUp,
-  Users,
-  Shield,
   Zap,
-  BarChart3,
   Globe,
   ArrowRight,
 } from "lucide-react";
@@ -95,30 +90,33 @@ const FooterSection = () => {
       className="bg-[#0d0d1a] dark-section flex flex-col justify-between relative overflow-hidden px-5 md:px-12 lg:px-20 pt-10 md:pt-14 pb-6 md:pb-8"
       style={{ minHeight: "50vh", scrollSnapAlign: "start", scrollSnapStop: "always", flexShrink: 0, width: "100%" }}
     >
-      {/* Ambient glows */}
       <div className="absolute top-0 left-1/4 w-[400px] h-[200px] bg-[#3B79BD]/8 blur-[100px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[300px] h-[200px] bg-[#7355A4]/8 blur-[80px] rounded-full pointer-events-none" />
 
-      {/* Top gradient line */}
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3B79BD]/40 to-transparent" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto w-full">
-        {/* Main footer grid */}
+      <div className="relative z-10 max-w-[1250px] mx-auto w-full">
         <motion.div
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-14"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10 lg:gap-14 xl:gap-16 mb-10 md:mb-14"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}
           custom={0}
         >
-          {/* Brand column */}
-          <div className="lg:col-span-1">
-            <Image src="/logo.png" alt="Franchisify" width={56} height={56} className="mb-4 brightness-0 invert" />
-            <p className="text-white/40 text-[13px] font-medium leading-relaxed max-w-[240px]">
+          <div className="max-w-[290px]">
+            <div className="mb-4 inline-flex items-center justify-center rounded-[16px] shadow-[0_12px_24px_rgba(59,121,189,0.22)] bg-transparent">
+              <Image src="/logoonly.png" alt="Franchisify" width={72} height={72} className="block h-auto w-[62px] md:w-[72px]" />
+            </div>
+
+            <div className="text-[2rem] md:text-[2.5rem] leading-[0.9] font-black tracking-[-0.08em] text-white mb-5">
+              Franchisify.
+            </div>
+
+            <p className="text-white/40 text-[13px] md:text-[14px] font-medium leading-relaxed max-w-[240px]">
               Transforming businesses into successful franchises with expert guidance and comprehensive solutions.
             </p>
-            {/* Social icons */}
-            <div className="flex items-center gap-3 mt-6">
+
+            <div className="flex items-center gap-3 mt-7">
               {socialLinks.map((s) => (
                 <motion.a
                   key={s.label}
@@ -126,7 +124,7 @@ const FooterSection = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all"
+                  className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/10 flex items-center justify-center text-white/45 hover:text-white hover:border-white/30 transition-all bg-white/0"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -136,20 +134,18 @@ const FooterSection = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Quick Links</p>
-            <ul className="space-y-3">
+          <div className="md:pl-4 lg:pl-6">
+            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-white/30 mb-6">Quick Links</p>
+            <ul className="space-y-4">
               {[
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
-                { label: "Services", href: "/#services" },
-                { label: "Contact", href: "/#contact" },
+                { label: "Contact", href: "/contact" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-white/50 text-[14px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
+                    className="text-white/55 text-[15px] md:text-[16px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
                   >
                     <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300">
                       <ArrowRight className="w-3 h-3 text-[#3B79BD]" />
@@ -161,10 +157,9 @@ const FooterSection = () => {
             </ul>
           </div>
 
-          {/* Legal */}
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Legal</p>
-            <ul className="space-y-3">
+          <div className="md:pl-2 lg:pl-4">
+            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-white/30 mb-6">Legal</p>
+            <ul className="space-y-4">
               {[
                 { label: "Privacy Policy", href: "/privacy" },
                 { label: "Terms & Conditions", href: "/terms" },
@@ -172,7 +167,7 @@ const FooterSection = () => {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-white/50 text-[14px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
+                    className="text-white/55 text-[15px] md:text-[16px] font-medium hover:text-white transition-colors flex items-center gap-2 group"
                   >
                     <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300">
                       <ArrowRight className="w-3 h-3 text-[#3B79BD]" />
@@ -184,53 +179,50 @@ const FooterSection = () => {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.3em] text-white/30 mb-5">Connect With Us</p>
-            <ul className="space-y-4">
+          <div className="xl:pl-4">
+            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-white/30 mb-6">Connect With Us</p>
+            <ul className="space-y-5">
               <li className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#3B79BD]" />
+                <div className="w-9 h-9 rounded-xl bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4 text-[#3B79BD]" />
                 </div>
-                <p className="text-white/40 text-[13px] font-medium leading-relaxed">
+                <p className="text-white/45 text-[13px] md:text-[14px] font-medium leading-relaxed max-w-[250px]">
                   Startup Park, Sidharata Colony, Koramangala 2nd Block, Bengaluru, Karnataka 560068
                 </p>
               </li>
               <li>
                 <a href="tel:+919035854093" className="flex items-center gap-3 group">
-                  <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
-                    <Zap className="w-3.5 h-3.5 text-[#3B79BD]" />
+                  <div className="w-9 h-9 rounded-xl bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-4 h-4 text-[#3B79BD]" />
                   </div>
-                  <span className="text-white/50 text-[13px] font-medium group-hover:text-white transition-colors">+91 9035854093</span>
+                  <span className="text-white/55 text-[13px] md:text-[15px] font-medium group-hover:text-white transition-colors">+91 9035854093</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:info@franchisify.in" className="flex items-center gap-3 group">
-                  <div className="w-8 h-8 rounded-lg bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
-                    <Globe className="w-3.5 h-3.5 text-[#3B79BD]" />
+                  <div className="w-9 h-9 rounded-xl bg-[#3B79BD]/10 flex items-center justify-center flex-shrink-0">
+                    <Globe className="w-4 h-4 text-[#3B79BD]" />
                   </div>
-                  <span className="text-white/50 text-[13px] font-medium group-hover:text-white transition-colors">info@franchisify.in</span>
+                  <span className="text-white/55 text-[13px] md:text-[15px] font-medium group-hover:text-white transition-colors">info@franchisify.in</span>
                 </a>
               </li>
             </ul>
           </div>
         </motion.div>
 
-        {/* Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
+        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-7 md:mb-8" />
 
-        {/* Bottom bar */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-center sm:text-left"
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={fadeUp}
           custom={0.4}
         >
-          <p className="text-white/20 text-[12px] font-medium">
+          <p className="text-white/20 text-[12px] md:text-[13px] font-medium">
             © 2026 Ique Ventures. All Rights Reserved.
           </p>
-          <p className="text-white/15 text-[11px] font-medium tracking-wide">
+          <p className="text-white/15 text-[11px] md:text-[12px] font-medium tracking-wide">
             Serving clients across India with franchise development and legal documentation.
           </p>
         </motion.div>
